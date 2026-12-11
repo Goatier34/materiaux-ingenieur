@@ -1100,23 +1100,79 @@
     <!-- MÉTHODE ASHBY & CALCULS                                   -->
     <!-- ========================================================= -->
     <section id="panel-ashby" class="chapter-panel hidden space-y-6">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-2  ">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
             Outils &amp; Applications • Annales QCM
           </span>
-          <span class="text-xs text-slate-500 dark:text-slate-400">Indices de performance • Pentes log-log • Calculateurs</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Choisir un matériau • Indices • Pentes • Calculs</span>
         </div>
 
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-3">
-          Méthode Ashby &amp; Calculs d’examen
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          Méthode d’Ashby &amp; calculs d’examen
         </h2>
-        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-          Sur un diagramme d’Ashby en échelle <strong>log-log</strong>, une droite iso-performance pour un indice <em>M = E<sup>n</sup> / ρ</em> s’écrit <strong>log(E) = (1/n)·log(ρ) + (1/n)·log(M)</strong> : sa pente vaut donc <strong>1/n</strong>.
-        </p>
-
-        <!-- Diagramme d'Ashby interactif SVG -->
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-5 mb-8">
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">1. À quoi sert la méthode ?</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Elle répond à une question d’ingénieur : <strong>quel matériau choisir pour une pièce ?</strong> Par exemple : « je veux une barre la plus <strong>légère</strong> possible, mais qui ne s’allonge pas trop ». On cherche un nombre, l’<strong>indice de performance (IP)</strong>, qui permet de classer les matériaux : <strong>plus l’IP est grand, meilleur est le matériau</strong>.</p>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800"><table class="w-full text-sm text-left border-collapse"><thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400"><tr><th class="py-3 px-4">Mot</th><th class="py-3 px-4">Question à se poser</th><th class="py-3 px-4">Pour notre barre</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-slate-800"><tr><td class="py-2.5 px-4 font-bold">Fonction</td><td class="py-2.5 px-4">À quoi sert la pièce ?</td><td class="py-2.5 px-4">supporter une force de traction F</td></tr><tr><td class="py-2.5 px-4 font-bold">Objectif</td><td class="py-2.5 px-4">Que veut-on rendre minimal ?</td><td class="py-2.5 px-4">la masse m</td></tr><tr><td class="py-2.5 px-4 font-bold">Contrainte</td><td class="py-2.5 px-4">Qu’est-ce qui est imposé ?</td><td class="py-2.5 px-4">longueur L fixée, allongement limité</td></tr><tr><td class="py-2.5 px-4 font-bold">Variable libre</td><td class="py-2.5 px-4">Qu’a-t-on le droit d’ajuster ?</td><td class="py-2.5 px-4">la section S</td></tr><tr><td class="py-2.5 px-4 font-bold">Propriétés du matériau</td><td class="py-2.5 px-4">Qu’est-ce qui change d’un matériau à l’autre ?</td><td class="py-2.5 px-4">ρ (masse volumique) et E (module d’Young)</td></tr></tbody></table></div>
+        </div>
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">2. Exemple guidé : la barre légère et rigide</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-3"><h4 class="font-bold text-sm text-slate-900 dark:text-white">Étape 1 — écrire l’objectif</h4><div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">La masse que l’on veut réduire :</div><div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-3 text-center font-mono font-bold text-sm text-slate-900 dark:text-white">m = ρ · S · L</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-3"><h4 class="font-bold text-sm text-slate-900 dark:text-white">Étape 2 — écrire la contrainte</h4><div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Rigidité k imposée (force par mètre d’allongement), avec la loi de Hooke :</div><div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-3 text-center font-mono font-bold text-sm text-slate-900 dark:text-white">k = F / ΔL = E · S / L</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-3"><h4 class="font-bold text-sm text-slate-900 dark:text-white">Étape 3 — éliminer la variable libre S</h4><div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">On isole S dans la contrainte, puis on le remplace dans la masse :</div><div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-3 text-center font-mono font-bold text-sm text-slate-900 dark:text-white">S = k · L / E</div><div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-3 text-center font-mono font-bold text-sm text-slate-900 dark:text-white">m = (k · L²) × (ρ / E)</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-3"><h4 class="font-bold text-sm text-slate-900 dark:text-white">Étape 4 — lire l’indice</h4><div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">k et L sont imposés : seul <strong>ρ / E</strong> dépend du matériau. Pour que m soit minimale, il faut ρ / E minimal, donc :</div><div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-3 text-center font-mono font-bold text-sm text-slate-900 dark:text-white">IP = E / ρ &nbsp;à maximiser</div></div></div>
+          <h4 class="font-bold text-sm text-slate-900 dark:text-white">Application avec des valeurs approchées</h4>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800"><table class="w-full text-sm text-left border-collapse"><thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400"><tr><th class="py-3 px-4">Matériau</th><th class="py-3 px-4">E (GPa)</th><th class="py-3 px-4">ρ (Mg/m³)</th><th class="py-3 px-4">Barre en traction : E / ρ</th><th class="py-3 px-4">Poutre en flexion : E<sup>1/2</sup> / ρ</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-slate-800"><tr><td class="py-2.5 px-4 font-bold">Acier</td><td class="py-2.5 px-4">210</td><td class="py-2.5 px-4">7,8</td><td class="py-2.5 px-4">≈ 27</td><td class="py-2.5 px-4">≈ 1,9</td></tr><tr><td class="py-2.5 px-4 font-bold">Aluminium</td><td class="py-2.5 px-4">70</td><td class="py-2.5 px-4">2,7</td><td class="py-2.5 px-4">≈ 26</td><td class="py-2.5 px-4">≈ 3,1</td></tr><tr><td class="py-2.5 px-4 font-bold">Composite carbone (CFRP)</td><td class="py-2.5 px-4">110</td><td class="py-2.5 px-4">1,6</td><td class="py-2.5 px-4">≈ 69</td><td class="py-2.5 px-4">≈ 6,6</td></tr></tbody></table></div>
+          <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-3 text-sm text-amber-950 dark:text-amber-100"><strong>Ce qu’il faut comprendre :</strong> en traction, acier et aluminium se valent. En flexion, l’aluminium bat nettement l’acier. L’indice dépend donc de la <strong>façon dont la pièce travaille</strong>.</div>
+        </div>
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">3. Quel indice selon la pièce ?</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">On refait les mêmes étapes pour chaque forme de pièce. Voici les résultats à connaître, toujours pour <strong>minimiser la masse</strong>. « Rigide » : la déformation est limitée (on utilise E). « Résistant » : la pièce ne doit pas dépasser sa limite élastique (on utilise σ<sub>e</sub>).</p>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+  <table class="w-full text-sm text-left border-collapse">
+    <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+      <tr>
+        <th class="py-3 px-4">Objectif (minimiser la masse m)</th>
+        <th class="py-3 px-4">Indice à maximiser</th>
+        <th class="py-3 px-4">Pente sur log(prop.) vs log(ρ)</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Tirant rigide (rigidité en traction)</td>
+        <td class="py-2.5 px-4 font-mono">E / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">1</td>
+      </tr>
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Poutre rigide (rigidité en flexion)</td>
+        <td class="py-2.5 px-4 font-mono">E<sup>1/2</sup> / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">2</td>
+      </tr>
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Plaque rigide (rigidité en flexion)</td>
+        <td class="py-2.5 px-4 font-mono">E<sup>1/3</sup> / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">3</td>
+      </tr>
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Tirant résistant (limite élastique σ<sub>e</sub>)</td>
+        <td class="py-2.5 px-4 font-mono">σ<sub>e</sub> / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">1</td>
+      </tr>
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Poutre résistante en flexion</td>
+        <td class="py-2.5 px-4 font-mono">σ<sub>e</sub><sup>2/3</sup> / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">3/2 (1,5)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+        </div>
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">4. Du calcul au graphique : trouver la pente</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Un diagramme d’Ashby place les matériaux sur deux axes en <strong>échelle logarithmique</strong>. Tous les matériaux situés sur une même droite ont le <strong>même IP</strong>. Pour trouver la pente de cette droite :</p>
+          <ol class="text-sm text-slate-600 dark:text-slate-300 space-y-1 list-decimal list-inside"><li>repérer la grandeur en <strong>ordonnée</strong> (y) et celle en abscisse (x) ;</li><li><strong>isoler y</strong> dans l’expression de l’IP ;</li><li>la pente est l’<strong>exposant de x</strong>.</li></ol>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800"><table class="w-full text-sm text-left border-collapse"><thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400"><tr><th class="py-3 px-4">Indice</th><th class="py-3 px-4">Axes (y en fonction de x)</th><th class="py-3 px-4">On isole y</th><th class="py-3 px-4">Pente</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-slate-800"><tr><td class="py-2.5 px-4 font-bold">E<sup>1/2</sup> / ρ</td><td class="py-2.5 px-4">E en fonction de ρ</td><td class="py-2.5 px-4">E = IP² · ρ²</td><td class="py-2.5 px-4">2</td></tr><tr><td class="py-2.5 px-4 font-bold">ρ³ / √E (annale 2020-2021)</td><td class="py-2.5 px-4">E en fonction de ρ</td><td class="py-2.5 px-4">E = ρ⁶ / IP²</td><td class="py-2.5 px-4">6</td></tr><tr><td class="py-2.5 px-4 font-bold">√E / ρ² (annale 2019-2020)</td><td class="py-2.5 px-4">ρ en fonction de E</td><td class="py-2.5 px-4">ρ = E<sup>1/4</sup> / √IP</td><td class="py-2.5 px-4">1/4</td></tr><tr><td class="py-2.5 px-4 font-bold">1 / (ρ·C<sub>m</sub>·λ²) (annale 2023-2024)</td><td class="py-2.5 px-4">ρ·C<sub>m</sub> en fonction de λ</td><td class="py-2.5 px-4">ρ·C<sub>m</sub> = λ<sup>−2</sup> / IP</td><td class="py-2.5 px-4">−2</td></tr></tbody></table></div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Le diagramme ci-dessous montre les trois droites les plus courantes. Cliquez sur un bouton pour changer d’indice. Pour E<sup>n</sup>/ρ, on fait glisser la droite <strong>vers le haut et la gauche</strong> (plus rigide, plus léger) : les derniers matériaux qui restent au-dessus sont les meilleurs.</p>
+          <!-- Diagramme d'Ashby interactif SVG -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
               Diagramme d’Ashby interactif (log E vs log ρ)
@@ -1166,50 +1222,14 @@
             </svg>
           </div>
         </div>
-
-<div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mb-8">
-  <table class="w-full text-sm text-left border-collapse">
-    <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
-      <tr>
-        <th class="py-3 px-4">Objectif (minimiser la masse m)</th>
-        <th class="py-3 px-4">Indice à maximiser</th>
-        <th class="py-3 px-4">Pente sur log(prop.) vs log(ρ)</th>
-      </tr>
-    </thead>
-    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-      <tr>
-        <td class="py-2.5 px-4 font-semibold">Tirant rigide (rigidité en traction)</td>
-        <td class="py-2.5 px-4 font-mono">E / ρ</td>
-        <td class="py-2.5 px-4 font-mono font-bold">1</td>
-      </tr>
-      <tr>
-        <td class="py-2.5 px-4 font-semibold">Poutre rigide (rigidité en flexion)</td>
-        <td class="py-2.5 px-4 font-mono">E<sup>1/2</sup> / ρ</td>
-        <td class="py-2.5 px-4 font-mono font-bold">2</td>
-      </tr>
-      <tr>
-        <td class="py-2.5 px-4 font-semibold">Plaque rigide (rigidité en flexion)</td>
-        <td class="py-2.5 px-4 font-mono">E<sup>1/3</sup> / ρ</td>
-        <td class="py-2.5 px-4 font-mono font-bold">3</td>
-      </tr>
-      <tr>
-        <td class="py-2.5 px-4 font-semibold">Tirant résistant (limite élastique σ<sub>e</sub>)</td>
-        <td class="py-2.5 px-4 font-mono">σ<sub>e</sub> / ρ</td>
-        <td class="py-2.5 px-4 font-mono font-bold">1</td>
-      </tr>
-      <tr>
-        <td class="py-2.5 px-4 font-semibold">Poutre résistante en flexion</td>
-        <td class="py-2.5 px-4 font-mono">σ<sub>e</sub><sup>2/3</sup> / ρ</td>
-        <td class="py-2.5 px-4 font-mono font-bold">3/2 (1,5)</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-        <!-- 3 mini-calculateurs -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        </div>
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">5. Les trois calculs d’examen</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Ces trois calculateurs sont <strong>indépendants de la méthode d’Ashby</strong> : ils servent aux questions numériques des chapitres II et V. Modifiez les valeurs, le résultat se met à jour.</p>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 bg-slate-50/50 dark:bg-slate-950/40">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">1. Masse volumique d’une maille</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>Ce qu’on calcule :</strong> la masse volumique ρ d’un métal, à partir de sa maille cristalline.</p><p class="text-xs text-slate-600 dark:text-slate-400"><strong>Quand :</strong> on connaît la structure (CFC, CC, HC) et la taille de la maille.</p><p class="text-xs text-slate-500">n : atomes par maille • M : masse molaire • N<sub>A</sub> : nombre d’Avogadro • a : paramètre de maille (1 Å = 10⁻¹⁰ m) • V : volume de la maille</p><p class="text-xs rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 p-2"><strong>Exemple pré-rempli :</strong> le cuivre (CFC) donne 8,97 g/cm³.</p>
             <p class="text-xs text-slate-500 font-mono">ρ = (n · M) / (N<sub>A</sub> · V)</p>
             <p class="text-xs text-slate-500">CFC, CC : V = a³ • HC (c/a idéal) : V = 3√2 · a³</p>
             <div class="space-y-2 text-xs">
@@ -1227,11 +1247,12 @@
                 <input id="calcA" type="number" step="0.01" value="3.61" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
               </label>
             </div>
-            <div id="calcRhoOut" class="pt-2 text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400">ρ ≈ 8,96 g/cm³</div>
+            <div id="calcRhoOut" class="pt-2 text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400">ρ ≈ 8,97 g/cm³</div>
           </div>
 
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 bg-slate-50/50 dark:bg-slate-950/40">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">2. Cission résolue (Schmid)</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>Ce qu’on calcule :</strong> la part τ de la contrainte appliquée qui fait réellement glisser les dislocations sur un plan.</p><p class="text-xs text-slate-600 dark:text-slate-400"><strong>Quand :</strong> on veut savoir si un cristal va se déformer plastiquement : il glisse quand τ atteint la cission critique.</p><p class="text-xs text-slate-500">σ : contrainte de traction • φ : angle entre l’axe de traction et la normale au plan • λ : angle entre l’axe de traction et la direction de glissement</p><p class="text-xs rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 p-2"><strong>Exemple pré-rempli :</strong> à 45° et 45° (cas le plus favorable), τ vaut la moitié de σ.</p>
             <p class="text-xs text-slate-500 font-mono">τ = σ · cos(φ) · cos(λ)</p>
             <div class="space-y-2 text-xs">
               <label class="block">σ (MPa) :
@@ -1249,6 +1270,7 @@
 
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 bg-slate-50/50 dark:bg-slate-950/40">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">3. Rupture fragile (K<sub>Ic</sub>)</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>Ce qu’on calcule :</strong> la contrainte σ<sub>c</sub> à partir de laquelle une fissure se propage brutalement.</p><p class="text-xs text-slate-600 dark:text-slate-400"><strong>Quand :</strong> une pièce contient un défaut et on veut la contrainte à ne pas dépasser.</p><p class="text-xs text-slate-500">K<sub>Ic</sub> : ténacité du matériau • Y : facteur de géométrie (sans unité) • a : taille de la fissure (profondeur si elle débouche en surface, demi-longueur si elle est interne)</p><p class="text-xs rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 p-2"><strong>Exemple pré-rempli :</strong> une fissure de 2 mm dans un matériau de ténacité 30 supporte environ 338 MPa. Plus a est grand, plus σ<sub>c</sub> baisse.</p>
             <p class="text-xs text-slate-500 font-mono">σ<sub>c</sub> = K<sub>Ic</sub> / (Y · √(π · a))</p>
             <div class="space-y-2 text-xs">
               <label class="block">K<sub>Ic</sub> (MPa·m<sup>1/2</sup>) :
@@ -1263,6 +1285,7 @@
             </div>
             <div id="calcSigCOut" class="pt-2 text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400">σ<sub>c</sub> ≈ 337,9 MPa</div>
           </div>
+        </div>
         </div>
       </div>
     </section>
