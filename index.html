@@ -2284,7 +2284,9 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
     },
     total: () => questions.length
   };
+  function touch() { try { localStorage.setItem('matinge-maj', String(Date.now())); } catch (e) {} }
   function track(q, answer) {
+    touch();
     if (answer === good(q)) { errors.delete(q.id); mastered.add(q.id); }
     else { errors.add(q.id); mastered.delete(q.id); }
   }
@@ -2451,6 +2453,7 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
       const q = byId(id);
       track(q, exam.answers[id]);
     });
+    touch();
     exams.push({ t: Date.now(), s: total(exam.ids, exam.answers), max: exam.ids.length * 2 });
     exams = exams.slice(-20);
     saveErrors();
@@ -2542,6 +2545,7 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
         startReview();
       } else {
         Object.keys(training).forEach((k) => delete training[k]);
+        touch();
         saveErrors();
       }
       shuffleOptions();
@@ -2586,9 +2590,11 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
 
   function envoyer() {
     if (!pseudo) return;
+    clearTimeout(timer); timer = null;
     etat('Sauvegarde…');
     fetch(URL_ + '?on_conflict=pseudo', {
       method: 'POST',
+      keepalive: true,
       headers: Object.assign({ Prefer: 'resolution=merge-duplicates,return=minimal' }, H),
       body: JSON.stringify({ pseudo: pseudo, data: window.matingeQcm.get(), updated_at: new Date().toISOString() })
     }).then(function (r) { if (!r.ok) throw new Error(r.status); etat('✓ Sauvegardé'); })
@@ -2604,16 +2610,22 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
     }
   };
 
-  function connecter(nom) {
+  function majLocale() { try { return Number(localStorage.getItem('matinge-maj')) || 0; } catch (e) { return 0; } }
+  function connecter(nom, auto) {
     nom = (nom || '').trim();
     if (nom.length < 2 || nom.length > 24) { msg('Le pseudo doit faire entre 2 et 24 caractères.'); return; }
     msg(''); $('compteOk').disabled = true;
-    fetch(URL_ + '?select=data&pseudo=eq.' + encodeURIComponent(nom), { headers: H })
+    fetch(URL_ + '?select=data,updated_at&pseudo=eq.' + encodeURIComponent(nom), { headers: H })
       .then(function (r) { if (!r.ok) { var e = new Error(r.status); e.code = r.status; throw e; } return r.json(); })
       .then(function (rows) {
+        if (rows.length && !auto && !confirm('Le pseudo « ' + nom + ' » existe déjà (dernière activité : ' + fmtDate(rows[0].updated_at) + ').\n\nSi c’est le tien, clique sur OK pour retrouver ta progression.\nSinon, clique sur Annuler et choisis un autre pseudo.')) {
+          msg('Choisis un autre pseudo.'); return;
+        }
         pseudo = nom;
         try { localStorage.setItem('matinge-pseudo', nom); } catch (e) {}
-        if (rows.length) {
+        // si cet appareil a été modifié après la dernière sauvegarde en ligne, il reste prioritaire
+        var localPlusRecent = auto && majLocale() > new Date(rows.length ? rows[0].updated_at : 0).getTime();
+        if (rows.length && !localPlusRecent) {
           // pseudo existant : on récupère sa progression, en gardant les examens locaux en plus
           var d = rows[0].data || {}, loc = window.matingeQcm.get(), vus = {};
           var x = (d.x || []).concat(loc.x).filter(function (e) { if (vus[e.t]) return false; vus[e.t] = 1; return true; })
@@ -2634,7 +2646,8 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
   });
 
   afficher();
-  if (pseudo) connecter(pseudo);   // reconnexion automatique sur cet appareil
+  window.addEventListener('pagehide', function () { if (timer) envoyer(); });
+  if (pseudo) connecter(pseudo, true);   // reconnexion automatique sur cet appareil
 })();
 </script>
   <!-- Compteur de visites (GoatCounter) -->
