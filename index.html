@@ -1484,6 +1484,8 @@
             <button type="button" data-filter="pieges" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cas particuliers &amp; pièges (13)</button>
             <button type="button" data-filter="pointus" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Questions pointues (13)</button>
             <button type="button" data-filter="figures" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Figures &amp; graphiques (12)</button>
+            <button type="button" data-filter="erreurs" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Revoir mes erreurs (0)</button>
+            <button type="button" data-filter="examen" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">⏱ Examen blanc</button>
           </div>
 
           <!-- Conteneur des questions -->
@@ -2194,144 +2196,298 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
   const maxScoreEl = document.getElementById('qcmMaxScore');
   const resetBtn = document.getElementById('resetQcmBtn');
   const filtersBar = document.getElementById('qcmFilters');
+  if (!container || !scoreEl || !maxScoreEl || !filtersBar) return;
 
-  if (!container || !scoreEl || !maxScoreEl) return;
+  const EXAM_SIZE = 20;
+  const EXAM_MINUTES = 60;
+  const STORAGE_KEY = 'matinge-qcm-erreurs';
 
-  const userAnswers = {}; // { [questionId]: optionIndex }
+  // Les réponses sont mémorisées par leur texte : le mélange ne les déplace pas.
+  const training = {};
+  let review = null;   // { ids, answers }
+  let exam = null;     // { ids, answers, deadline, done, timeUp, confirm }
   let activeFilter = 'all';
 
-  maxScoreEl.textContent = String(questions.length * 2);
+  const byId = (id) => questions.find((q) => q.id === id);
+  const good = (q) => q.options[q.correctIndex];
+  const points = (q, a) => (a === undefined ? 0 : a === good(q) ? 2 : -1);
+  const total = (ids, answers) => ids.reduce((s, id) => s + points(byId(id), answers[id]), 0);
 
-  // Mélange l’ordre des réponses (Fisher-Yates) en suivant la bonne
+  // Liste des questions à revoir, conservée dans le navigateur
+  let errors = new Set();
+  try {
+    errors = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').filter(byId));
+  } catch (e) { /* stockage indisponible : la liste vit le temps de la page */ }
+  function saveErrors() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...errors])); } catch (e) { /* idem */ }
+    const btn = filtersBar.querySelector('[data-filter="erreurs"]');
+    if (btn) btn.textContent = `Revoir mes erreurs (${errors.size})`;
+  }
+  function track(q, answer) {
+    if (answer === good(q)) errors.delete(q.id);
+    else errors.add(q.id);
+  }
+
+  // Mélange (Fisher-Yates)
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }
   function shuffleOptions() {
     questions.forEach((q) => {
-      const correct = q.options[q.correctIndex];
-      for (let i = q.options.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
-      }
+      const correct = good(q);
+      shuffle(q.options);
       q.correctIndex = q.options.indexOf(correct);
     });
   }
 
   function updateScore() {
-    let score = 0;
-    for (const q of questions) {
-      if (userAnswers[q.id] !== undefined) {
-        score += (userAnswers[q.id] === q.correctIndex) ? 2 : -1;
-      }
+    let score;
+    let max;
+    if (activeFilter === 'examen') {
+      max = EXAM_SIZE * 2;
+      score = exam && exam.done ? total(exam.ids, exam.answers) : '–';
+    } else if (activeFilter === 'erreurs') {
+      max = (review ? review.ids.length : 0) * 2;
+      score = review ? total(review.ids, review.answers) : 0;
+    } else {
+      max = questions.length * 2;
+      score = total(questions.map((q) => q.id), training);
     }
     scoreEl.textContent = String(score);
+    maxScoreEl.textContent = String(max);
   }
 
-  function renderQuestions() {
-    const filtered = activeFilter === 'all'
-      ? questions
-      : questions.filter((q) => q.group === activeFilter);
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function button(label, primary, onClick) {
+    const b = el('button', `px-4 py-2.5 rounded-xl text-sm font-semibold transition ${primary
+      ? 'bg-indigo-600 text-white hover:bg-indigo-700'
+      : 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-600'}`, label);
+    b.type = 'button';
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  function panel(title, text) {
+    const box = el('div', 'rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-5 space-y-3');
+    box.appendChild(el('h3', 'text-lg font-bold text-slate-900 dark:text-white', title));
+    box.appendChild(el('p', 'text-sm text-slate-600 dark:text-slate-300', text));
+    return box;
+  }
 
+  // reveal : la correction est affichée ; locked : on ne peut plus répondre
+  function questionCard(q, { answer, reveal, locked, label, number, onPick }) {
+    const card = el('div', 'rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40');
+    const header = el('div', 'flex flex-wrap items-center justify-between gap-2 mb-2');
+    header.appendChild(el('span', 'text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400', label));
+    header.appendChild(el('span', 'text-xs font-mono text-slate-500', number));
+    card.appendChild(header);
+    card.appendChild(el('p', 'font-bold text-slate-900 dark:text-white mb-3 text-sm sm:text-base', q.prompt));
+    if (figures[q.id]) {
+      const img = el('img', 'block mx-auto mb-3 w-full max-w-2xl h-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-2');
+      [img.src, img.alt] = figures[q.id];
+      card.appendChild(img);
+    }
+
+    const options = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2.5');
+    q.options.forEach((text) => {
+      let style;
+      if (reveal && text === good(q)) style = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
+      else if (reveal && text === answer) style = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+      else if (reveal) style = 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 text-slate-400';
+      else if (text === answer) style = 'border-indigo-600 bg-indigo-100 dark:bg-indigo-950 text-indigo-900 dark:text-indigo-100 font-semibold';
+      else style = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400';
+      const b = el('button', `text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition ${style}`, text);
+      b.type = 'button';
+      b.disabled = locked;
+      b.setAttribute('aria-pressed', String(text === answer));
+      b.addEventListener('click', () => onPick(text));
+      options.appendChild(b);
+    });
+    card.appendChild(options);
+
+    if (reveal) {
+      const ok = answer === good(q);
+      const tone = answer === undefined ? 'bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
+        : ok ? 'bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100'
+          : 'bg-rose-100/70 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100';
+      const fb = el('div', `mt-3 p-3.5 rounded-xl text-xs sm:text-sm ${tone}`);
+      const head = answer === undefined ? 'Sans réponse (0 pt) :' : ok ? 'Bonne réponse (+2 pts) :' : 'À revoir (-1 pt) :';
+      fb.innerHTML = `<strong>${head}</strong> ${q.explanation}`;
+      card.appendChild(fb);
+    }
+    return card;
+  }
+
+  // Entraînement et révision : la première réponse est définitive
+  function renderPractice(ids, answers) {
+    ids.forEach((id) => {
+      const q = byId(id);
+      const answered = answers[id] !== undefined;
+      container.appendChild(questionCard(q, {
+        answer: answers[id],
+        reveal: answered,
+        locked: answered,
+        label: q.chapter,
+        number: `Q${q.id}/${questions.length}`,
+        onPick: (text) => {
+          if (answers[id] !== undefined) return;
+          answers[id] = text;
+          track(q, text);
+          saveErrors();
+          render();
+        },
+      }));
+    });
+  }
+
+  function startReview() {
+    review = { ids: questions.map((q) => q.id).filter((id) => errors.has(id)), answers: {} };
+  }
+  function renderReview() {
+    if (!review.ids.length) {
+      container.appendChild(panel('Aucune erreur à revoir', 'Les questions ratées en entraînement, ou ratées et laissées vides en examen blanc, apparaîtront ici.'));
+      return;
+    }
+    const box = panel(`${review.ids.length} question(s) à revoir`, 'Une bonne réponse retire la question de la liste. « Réinitialiser » recharge la liste à jour.');
+    box.appendChild(button('Effacer la liste', false, () => { errors.clear(); saveErrors(); startReview(); render(); }));
+    container.appendChild(box);
+    renderPractice(review.ids, review.answers);
+  }
+
+  const timeLeft = () => Math.max(0, Math.ceil((exam.deadline - Date.now()) / 1000));
+  const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  let ticker = null;
+  function startExam() {
+    shuffleOptions();
+    exam = {
+      ids: shuffle(questions.map((q) => q.id)).slice(0, EXAM_SIZE),
+      answers: {},
+      deadline: Date.now() + EXAM_MINUTES * 60000,
+      done: false,
+    };
+    clearInterval(ticker);
+    ticker = setInterval(() => {
+      if (!exam || exam.done) return;
+      if (timeLeft() === 0) { finishExam(true); return; }
+      const t = document.getElementById('examTimer');
+      if (t) t.textContent = clock(timeLeft());
+    }, 500);
+    render();
+  }
+  function finishExam(timeUp) {
+    clearInterval(ticker);
+    exam.done = true;
+    exam.timeUp = timeUp;
+    exam.ids.forEach((id) => {
+      const q = byId(id);
+      track(q, exam.answers[id]);
+    });
+    saveErrors();
+    render();
+    if (activeFilter === 'examen') container.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function renderExam() {
+    if (!exam) {
+      const box = panel('Examen blanc', `${EXAM_SIZE} questions tirées au hasard, ${EXAM_MINUTES} minutes, +2 bonne réponse, -1 mauvaise, 0 sans réponse. La correction s’affiche à la fin.`);
+      box.appendChild(button('Commencer l’examen', true, startExam));
+      container.appendChild(box);
+      return;
+    }
+    const answered = exam.ids.filter((id) => exam.answers[id] !== undefined).length;
+    if (exam.done) {
+      const right = exam.ids.filter((id) => exam.answers[id] === good(byId(id))).length;
+      const box = panel(`Résultat : ${total(exam.ids, exam.answers)} / ${EXAM_SIZE * 2}`,
+        `${exam.timeUp ? 'Temps écoulé. ' : ''}${right} bonne(s), ${answered - right} mauvaise(s), ${EXAM_SIZE - answered} sans réponse.`);
+      box.appendChild(button('Nouvel examen', true, startExam));
+      container.appendChild(box);
+    } else {
+      const bar = el('div', 'sticky top-32 z-30 flex items-center justify-between gap-3 rounded-2xl border border-indigo-300 dark:border-indigo-800 bg-white dark:bg-slate-900 px-5 py-3 shadow-md');
+      const t = el('span', 'text-2xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400', clock(timeLeft()));
+      t.id = 'examTimer';
+      bar.appendChild(t);
+      bar.appendChild(el('span', 'text-sm text-slate-600 dark:text-slate-300', `${answered} / ${EXAM_SIZE} répondues`));
+      container.appendChild(bar);
+    }
+    exam.ids.forEach((id, k) => {
+      const q = byId(id);
+      container.appendChild(questionCard(q, {
+        answer: exam.answers[id],
+        reveal: exam.done,
+        locked: exam.done,
+        label: exam.done ? q.chapter : `Question ${k + 1}`,
+        number: `${k + 1}/${EXAM_SIZE}`,
+        onPick: (text) => {
+          // Pendant l'examen on peut changer d'avis ; recliquer annule la réponse
+          if (exam.done) return;
+          if (exam.answers[id] === text) delete exam.answers[id];
+          else exam.answers[id] = text;
+          exam.confirm = false;
+          render();
+        },
+      }));
+    });
+    if (!exam.done) {
+      const end = button(exam.confirm ? 'Cliquer encore pour confirmer' : 'Terminer et corriger', true, () => {
+        if (exam.confirm) finishExam(false);
+        else { exam.confirm = true; render(); }
+      });
+      end.id = 'examEnd';
+      container.appendChild(end);
+    }
+  }
+
+  function render() {
+    const y = window.scrollY;
     container.innerHTML = '';
-
-    filtered.forEach((q) => {
-      const selected = userAnswers[q.id];
-      const answered = selected !== undefined;
-
-      const card = document.createElement('div');
-      card.className = 'rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40';
-
-      const header = document.createElement('div');
-      header.className = 'flex flex-wrap items-center justify-between gap-2 mb-2';
-      header.innerHTML = `
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${q.chapter}</span>
-        <span class="text-xs font-mono text-slate-500">Q${q.id}/${questions.length}</span>
-      `;
-
-      const prompt = document.createElement('p');
-      prompt.className = 'font-bold text-slate-900 dark:text-white mb-3 text-sm sm:text-base';
-      prompt.textContent = q.prompt;
-
-      const optionsBox = document.createElement('div');
-      optionsBox.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
-
-      q.options.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        let btnClass = 'text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition ';
-
-        if (!answered) {
-          btnClass += 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400';
-        } else if (idx === q.correctIndex) {
-          btnClass += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
-        } else if (idx === selected) {
-          btnClass += 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
-        } else {
-          btnClass += 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 text-slate-400';
-        }
-
-        btn.className = btnClass;
-        btn.textContent = optText;
-        btn.addEventListener('click', () => {
-          userAnswers[q.id] = idx;
-          updateScore();
-          renderQuestions();
-        });
-        optionsBox.appendChild(btn);
-      });
-
-      card.appendChild(header);
-      card.appendChild(prompt);
-      if (figures[q.id]) {
-        const img = document.createElement('img');
-        [img.src, img.alt] = figures[q.id];
-        img.className = 'block mx-auto mb-3 w-full max-w-2xl h-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-2';
-        card.appendChild(img);
-      }
-      card.appendChild(optionsBox);
-
-      if (answered) {
-        const isRight = selected === q.correctIndex;
-        const exp = document.createElement('div');
-        exp.className = `mt-3 p-3.5 rounded-xl text-xs sm:text-sm ${
-          isRight
-            ? 'bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100'
-            : 'bg-rose-100/70 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100'
-        }`;
-        exp.innerHTML = `<strong>${isRight ? 'Bonne réponse (+2 pts) :' : 'À revoir (-1 pt) :'}</strong> ${q.explanation}`;
-        card.appendChild(exp);
-      }
-
-      container.appendChild(card);
-    });
+    if (activeFilter === 'examen') renderExam();
+    else if (activeFilter === 'erreurs') renderReview();
+    else {
+      renderPractice(questions.filter((q) => activeFilter === 'all' || q.group === activeFilter).map((q) => q.id), training);
+    }
+    updateScore();
+    window.scrollTo({ top: y, behavior: 'instant' });
   }
 
-  if (filtersBar) {
-    filtersBar.addEventListener('click', (e) => {
-      const btn = e.target.closest('.qcm-filter');
-      if (!btn) return;
-      activeFilter = btn.dataset.filter || 'all';
-
-      filtersBar.querySelectorAll('.qcm-filter').forEach((b) => {
-        const isActive = b.dataset.filter === activeFilter;
-        b.className = isActive
-          ? 'qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
-          : 'qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
-      });
-
-      renderQuestions();
+  filtersBar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.qcm-filter');
+    if (!btn) return;
+    activeFilter = btn.dataset.filter || 'all';
+    filtersBar.querySelectorAll('.qcm-filter').forEach((b) => {
+      b.className = b === btn
+        ? 'qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
+        : 'qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
     });
-  }
+    if (activeFilter === 'erreurs') startReview();
+    render();
+  });
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
-      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      if (activeFilter === 'examen') {
+        clearInterval(ticker);
+        exam = null;
+      } else if (activeFilter === 'erreurs') {
+        startReview();
+      } else {
+        Object.keys(training).forEach((k) => delete training[k]);
+      }
       shuffleOptions();
-      updateScore();
-      renderQuestions();
+      render();
     });
   }
 
   shuffleOptions();
-  updateScore();
-  renderQuestions();
+  saveErrors();
+  render();
 })();
   </script>
 </body>
