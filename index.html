@@ -2245,29 +2245,40 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
   try {
     errors = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').filter(byId));
   } catch (e) { /* stockage indisponible : la liste vit le temps de la page */ }
+  // Réponses données à l'entraînement (id -> texte de l'option), restaurées au rechargement
+  function restoreAnswers(a) {
+    Object.keys(training).forEach((k) => delete training[k]);
+    Object.keys(a || {}).forEach((id) => {
+      const q = byId(Number(id));
+      if (q && q.options.includes(a[id])) training[q.id] = a[id];
+    });
+  }
   // Questions réussies (dernière réponse juste) et historique des examens blancs
   let mastered = new Set();
   let exams = [];
   try {
     mastered = new Set(JSON.parse(localStorage.getItem('matinge-qcm-maitrisees') || '[]').filter(byId));
     exams = JSON.parse(localStorage.getItem('matinge-qcm-examens') || '[]');
+    restoreAnswers(JSON.parse(localStorage.getItem('matinge-qcm-reponses') || '{}'));
   } catch (e) { /* idem */ }
   function saveErrors() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...errors]));
       localStorage.setItem('matinge-qcm-maitrisees', JSON.stringify([...mastered]));
       localStorage.setItem('matinge-qcm-examens', JSON.stringify(exams));
+      localStorage.setItem('matinge-qcm-reponses', JSON.stringify(training));
     } catch (e) { /* idem */ }
     if (window.matingeCompte) window.matingeCompte.changed();
     const btn = filtersBar.querySelector('[data-filter="erreurs"]');
     if (btn) btn.textContent = `Revoir mes erreurs (${errors.size})`;
   }
   window.matingeQcm = {
-    get: () => ({ e: [...errors], m: [...mastered], x: exams }),
+    get: () => ({ e: [...errors], m: [...mastered], x: exams, a: Object.assign({}, training) }),
     set: (d) => {
       errors = new Set((d.e || []).filter(byId));
       mastered = new Set((d.m || []).filter(byId));
       exams = Array.isArray(d.x) ? d.x.slice(-20) : [];
+      restoreAnswers(d.a);
       saveErrors();
       render();
     },
@@ -2531,6 +2542,7 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
         startReview();
       } else {
         Object.keys(training).forEach((k) => delete training[k]);
+        saveErrors();
       }
       shuffleOptions();
       render();
@@ -2606,7 +2618,7 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
           var d = rows[0].data || {}, loc = window.matingeQcm.get(), vus = {};
           var x = (d.x || []).concat(loc.x).filter(function (e) { if (vus[e.t]) return false; vus[e.t] = 1; return true; })
                   .sort(function (a, b) { return a.t - b.t; });
-          window.matingeQcm.set({ e: d.e, m: d.m, x: x });
+          window.matingeQcm.set({ e: d.e, m: d.m, x: x, a: d.a });
         }
         afficher(); envoyer();
       })
