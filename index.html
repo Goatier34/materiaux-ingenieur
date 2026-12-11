@@ -2490,5 +2490,23 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
   render();
 })();
   </script>
+
+  <!-- Compteur de visites (GoatCounter) -->
+  <div id="compteur-visites" style="display:flex;justify-content:center;padding:24px 16px;"></div>
+  <script>
+    (function () {
+      var essais = 0;
+      var t = setInterval(function () {
+        if (window.goatcounter && window.goatcounter.visit_count) {
+          clearInterval(t);
+          window.goatcounter.visit_count({ append: '#compteur-visites', path: 'TOTAL' });
+        } else if (++essais > 100) {
+          clearInterval(t); // script bloqué ou hors ligne : pas de compteur
+        }
+      }, 100);
+    })();
+  </script>
+  <script data-goatcounter="https://materiaux-ingenieur.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
