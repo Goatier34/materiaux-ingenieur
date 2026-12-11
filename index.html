@@ -1243,14 +1243,14 @@
               Barème : +2 bonne • -1 mauvaise • 0 passée
             </span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              Entraînement QCM — 30 questions
+              Entraînement QCM — 35 questions
             </h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-5 py-3">
             <div>
               <div class="text-xs text-slate-500 dark:text-slate-400">Score actuel</div>
-              <div id="qcmScore" class="text-2xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400">0 / 60</div>
+              <div id="qcmScore" class="text-2xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400">0 / 70</div>
             </div>
             <button id="resetQcmBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-600 transition">
               Réinitialiser
@@ -1259,7 +1259,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 mb-6" id="qcmFilters">
-          <button type="button" data-filter="all" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">Toutes (30)</button>
+          <button type="button" data-filter="all" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">Toutes (35)</button>
           <button type="button" data-filter="ch1-2" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. I–II</button>
           <button type="button" data-filter="ch3" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. III (Défauts &amp; Polymères)</button>
           <button type="button" data-filter="ch4" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. IV</button>
@@ -1361,7 +1361,7 @@
     });
     updateCalculators();
 
-    // Banque de 30 QCM
+    // Banque de 35 QCM
     const questions = [
       { id: 1, group: 'ch1-2', chapter: 'Chap. II • Atomistique', prompt: 'Quelle est la configuration électronique à l’état fondamental du cuivre (Cu, Z = 29) ?', options: ['1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁹', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁸ 4p¹', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹ 4d¹⁰'], correctIndex: 1, explanation: 'Exception classique : la sous-couche 3d complète (3d¹⁰) stabilise l’atome avec un seul électron 4s.' },
       { id: 2, group: 'ch1-2', chapter: 'Chap. II • Atomistique', prompt: 'Quelle est la configuration électronique de l’ion Cu²⁺ ?', options: ['1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁸', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁷'], correctIndex: 2, explanation: 'On retire d’abord l’électron 4s¹ puis un électron 3d → 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹.' },
@@ -1392,7 +1392,12 @@
       { id: 27, group: 'ch5', chapter: 'Chap. V • Viscoélasticité', prompt: 'Le fluage correspond à :', options: ['Une diminution de contrainte à déformation constante', 'Une augmentation de déformation dans le temps à contrainte constante', 'Une rupture fragile instantanée', 'Une transformation de phase martensitique'], correctIndex: 1, explanation: 'Fluage : σ constante et ε(t) croît au cours du temps ; relaxation : ε constante et σ(t) décroît.' },
       { id: 28, group: 'ch5', chapter: 'Chap. V • Durcissement', prompt: 'Lequel de ces mécanismes n’est PAS un mécanisme de durcissement augmentant la limite d’élasticité d’un cristal ?', options: ['L’écrouissage', 'L’affinement de la taille des grains', 'La mise en solution solide', 'L’augmentation de la taille des grains sans autre changement'], correctIndex: 3, explanation: 'Grossir les grains diminue la densité de joints de grains (loi de Hall-Petch) et tend à abaisser la limite d’élasticité.' },
       { id: 29, group: 'ch5', chapter: 'Chap. V • Rupture', prompt: 'Le phénomène de crazing s’observe typiquement dans :', options: ['Les métaux cubiques centrés à haute température', 'Certains polymères vitreux sous traction', 'Les verres de silice pure à 0 K', 'Les alliages à mémoire de forme'], correctIndex: 1, explanation: 'Le crazing correspond à l’apparition de micro-zones fibrillées dans certains polymères vitreux soumis à une traction.' },
-      { id: 30, group: 'procedes', chapter: 'Procédés • Métallurgie', prompt: 'Quel traitement thermique suit souvent la trempe d’un acier pour restaurer de la ténacité ?', options: ['Le revenu', 'La fusion complète', 'Le laminage à froid', 'La nitruration gazeuse uniquement'], correctIndex: 0, explanation: 'La trempe forme une martensite dure mais fragile ; le revenu réduit cette fragilité tout en conservant une bonne résistance.' }
+      { id: 30, group: 'procedes', chapter: 'Procédés • Métallurgie', prompt: 'Quel traitement thermique suit souvent la trempe d’un acier pour restaurer de la ténacité ?', options: ['Le revenu', 'La fusion complète', 'Le laminage à froid', 'La nitruration gazeuse uniquement'], correctIndex: 0, explanation: 'La trempe forme une martensite dure mais fragile ; le revenu réduit cette fragilité tout en conservant une bonne résistance.' },
+      { id: 31, group: 'procedes', chapter: 'Procédés • Céramiques &amp; Poudres', prompt: 'Lors du frittage d’une poudre céramique ou métallique, la consolidation se produit :', options: ['À une température inférieure à la température de fusion, par diffusion atomique', 'Uniquement après fusion complète du matériau dans un moule', 'Par écrouissage à température ambiante sans chauffage', 'Uniquement par polymérisation sous UV'], correctIndex: 0, explanation: 'Le frittage consolide des poudres sous la température de fusion grâce à la diffusion atomique (coalescence des grains et réduction de la porosité).' },
+      { id: 32, group: 'procedes', chapter: 'Procédés • Fonderie &amp; Mise en forme', prompt: 'Quel défaut typique peut apparaître lors du refroidissement et de la solidification d’une pièce moulée (fonderie) ?', options: ['Une retassure (cavité liée au retrait de solidification)', 'Un dopage de type p par atomes de bore', 'Une élasticité entropique au-dessus de Tg', 'Une polarisation électronique'], correctIndex: 0, explanation: 'Le retrait volumique lors du passage liquide → solide peut créer des retassures ou cavités si l’alimentation en métal liquide est insuffisante.' },
+      { id: 33, group: 'procedes', chapter: 'Procédés • Traitements thermiques', prompt: 'Dans un acier au carbone, un refroidissement rapide (trempe) depuis le domaine austénitique favorise la formation de :', options: ['Martensite, phase très dure mais fragile', 'Ferrite pure à gros grains très molle', 'Un polymère thermoplastique amorphe', 'Un verre de silice pure'], correctIndex: 0, explanation: 'La trempe empêche la diffusion normale du carbone et forme la martensite (dure et fragile), d’où l’intérêt d’un revenu ensuite.' },
+      { id: 34, group: 'ch4', chapter: 'Chap. IV • Bandes &amp; Semi-conducteurs', prompt: 'Dans un semi-conducteur intrinsèque à l’équilibre thermique, où se situe approximativement le niveau de Fermi EF ?', options: ['Au milieu de la bande interdite (gap Eg)', 'Très au-dessus de la bande de conduction', 'En dessous de la bande de valence', 'Toujours égal à 0 eV quel que soit le matériau'], correctIndex: 0, explanation: 'Dans un semi-conducteur intrinsèque, le niveau de Fermi se situe sensiblement au milieu du gap énergétique entre bande de valence et bande de conduction.' },
+      { id: 35, group: 'ch4', chapter: 'Chap. IV • Dopage', prompt: 'Si l’on dope du silicium (groupe 14) avec un élément du groupe 13 (comme le bore), on crée :', options: ['Un semi-conducteur de type p avec des trous majoritaires', 'Un semi-conducteur de type n avec des électrons majoritaires', 'Un métal pur à bande de conduction pleine', 'Une suppression totale de la conductivité'], correctIndex: 0, explanation: 'Un atome accepteur du groupe 13 (3 électrons de valence) crée des niveaux accepteurs proches de la bande de valence et favorise les trous (dopage p).' }
     ];
 
     const userAnswers = {};
