@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matériaux pour l'Ingénieur — Fiches Complètes &amp; QCM Interactifs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .tab-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 4px 14px -3px rgba(79, 70, 229, 0.45);
+    }
+    .dark .tab-active {
+      background-color: #6366f1;
+      color: #ffffff;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- En-tête principal -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold shadow-md">
+            MI
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Matériaux pour l’Ingénieur
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Chapitres I–V complets • Défauts 0D/1D/2D/3D • Ashby &amp; Calculs • Procédés • QCM (+2 / -1 / 0)
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="themeToggle"
+          type="button"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+          aria-label="Basculer le thème clair/sombre"
+          title="Thème clair / sombre"
+        >
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+
+      <!-- Barre de navigation des 8 onglets -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-3" aria-label="Navigation des chapitres">
+        <button data-tab="ch1" class="nav-tab tab-active shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          Chap. I – Intro
+        </button>
+        <button data-tab="ch2" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Chap. II – Solides parfaits
+        </button>
+        <button data-tab="ch3" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Chap. III – Défauts &amp; Solides réels
+        </button>
+        <button data-tab="ch4" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Chap. IV – Électrique
+        </button>
+        <button data-tab="ch5" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Chap. V – Mécanique
+        </button>
+        <button data-tab="ashby" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Ashby &amp; Calculs
+        </button>
+        <button data-tab="procedes" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Procédés
+        </button>
+        <button data-tab="qcm" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-100/80 dark:bg-amber-900/30 text-amber-900 dark:text-amber-200 hover:bg-amber-200/80 dark:hover:bg-amber-900/50 transition">
+          QCM (+2/-1/0)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- ========================================================= -->
+    <!-- CHAPITRE I : INTRODUCTION                                 -->
+    <!-- ========================================================= -->
+    <section id="panel-ch1" class="chapter-panel space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+            Chapitre I • Bases de la science des matériaux
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Échelles • Liaisons • Ordre/Désordre • Cycle de vie</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          Introduction à la science des matériaux
+        </h2>
+
+        <!-- Triptyque SVG -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-5">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-3">
+            Le triptyque fondamental : Élaboration – Structure – Propriétés
+          </h3>
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 700 180" class="w-full min-w-[460px] h-auto" role="img" aria-label="Triptyque Élaboration Structure Propriétés">
+              <defs>
+                <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+                </marker>
+              </defs>
+              <rect x="20" y="38" width="190" height="90" rx="16" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+              <text x="115" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#312e81">ÉLABORATION</text>
+              <text x="115" y="96" text-anchor="middle" font-size="11" fill="#3730a3">Mise en forme, refroidissement,</text>
+              <text x="115" y="112" text-anchor="middle" font-size="11" fill="#3730a3">traitements thermiques</text>
+
+              <line x1="215" y1="83" x2="250" y2="83" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrIndigo)" />
+
+              <rect x="255" y="38" width="190" height="90" rx="16" fill="#cffafe" stroke="#0891b2" stroke-width="2" />
+              <text x="350" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#164e63">STRUCTURE</text>
+              <text x="350" y="96" text-anchor="middle" font-size="11" fill="#155e75">Atomes, liaisons, phases,</text>
+              <text x="350" y="112" text-anchor="middle" font-size="11" fill="#155e75">défauts, grains, chaînes</text>
+
+              <line x1="450" y1="83" x2="485" y2="83" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrIndigo)" />
+
+              <rect x="490" y="38" width="190" height="90" rx="16" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+              <text x="585" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#064e3b">PROPRIÉTÉS</text>
+              <text x="585" y="96" text-anchor="middle" font-size="11" fill="#065f46">Mécaniques, électriques,</text>
+              <text x="585" y="112" text-anchor="middle" font-size="11" fill="#065f46">thermiques, optiques</text>
+
+              <text x="350" y="160" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">
+                Le tout est encadré par le coût, l’impact environnemental et le cycle de vie de la pièce.
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Échelles d'observation -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/50 dark:bg-slate-950/40">
+            <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 mb-1">~ 0,1 nm (Å)</div>
+            <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Échelle atomique</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Nature des atomes, liaisons chimiques, arrangement local ou périodique (maille cristalline), défauts ponctuels.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/50 dark:bg-slate-950/40">
+            <div class="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 mb-1">~ 1 nm à 100 µm</div>
+            <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Échelle microscopique</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Dislocations, joints de grains, précipités, domaines cristallins/amorphes, sphérolites, fibres.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/50 dark:bg-slate-950/40">
+            <div class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">mm à m</div>
+            <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Échelle macroscopique</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Pièce finie, état de surface, propriétés globales (module d’Young, résistance, conductivité, tenue en service).</p>
+          </div>
+        </div>
+
+        <!-- Liaisons fortes vs faibles -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-3 px-4">Critère</th>
+                <th class="py-3 px-4">Liaisons fortes</th>
+                <th class="py-3 px-4">Liaisons faibles</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="py-2.5 px-4 font-semibold">Énergie de liaison</td>
+                <td class="py-2.5 px-4">Quelques centaines de kJ·mol⁻¹</td>
+                <td class="py-2.5 px-4">Quelques kJ·mol⁻¹</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold">Types</td>
+                <td class="py-2.5 px-4">Covalente (directionnelle), Ionique, Métallique</td>
+                <td class="py-2.5 px-4">Van der Waals, liaisons hydrogène</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold">Rôle principal</td>
+                <td class="py-2.5 px-4">Cohésion des solides durs, squelette des chaînes polymères</td>
+                <td class="py-2.5 px-4">Cohésion entre chaînes / feuillets, transitions thermiques (Tg), interfaces</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold">Exemples</td>
+                <td class="py-2.5 px-4">C–C (diamant, polymères), Na⁺Cl⁻, électrons libres des métaux</td>
+                <td class="py-2.5 px-4">Chaînes de PE, feuillets de graphite, eau/argiles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Piège QCM & Ordre/Désordre -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-amber-300 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 p-5">
+            <h3 class="text-sm font-bold text-amber-900 dark:text-amber-200 mb-1.5">Piège QCM fréquent — Polymères</h3>
+            <p class="text-xs sm:text-sm text-amber-900/90 dark:text-amber-100/90">
+              Un polymère possède des <strong>liaisons covalentes fortes</strong> <em>le long</em> de ses chaînes, mais des <strong>liaisons faibles</strong> <em>entre</em> les chaînes. Ce sont ces interactions faibles (et la mobilité des chaînes) qui gouvernent le ramollissement, le fluage et la transition vitreuse Tg.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 p-5">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1.5">Ordre, désordre, matière molle &amp; cycle de vie</h3>
+            <ul class="space-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+              <li><strong>Cristal :</strong> ordre périodique à longue distance.</li>
+              <li><strong>Amorphe / verre :</strong> ordre local, pas d’ordre à longue distance.</li>
+              <li><strong>Matière molle :</strong> polymères, gels, colloïdes (forte sensibilité à l’agitation thermique).</li>
+              <li><strong>Cycle de vie :</strong> extraction → élaboration → usage → fin de vie / recyclage.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPITRE II : SOLIDES PARFAITS                            -->
+    <!-- ========================================================= -->
+    <section id="panel-ch2" class="chapter-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+            Chapitre II • Atomistique &amp; Cristallographie
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Klechkowski • CFC/HC/CC • Rc/Ra • sp³ vs sp²</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          Les solides parfaits &amp; configuration électronique
+        </h2>
+
+        <!-- Méthode configuration électronique -->
+        <div class="rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-5 space-y-3">
+          <h3 class="text-lg font-bold text-indigo-900 dark:text-indigo-200">Méthode complète de configuration électronique</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>4 nombres quantiques :</strong> <em>n</em> (couche ≥ 1), <em>ℓ</em> (0 à n−1 : s, p, d, f), <em>m<sub>ℓ</sub></em> (−ℓ à +ℓ), <em>m<sub>s</sub></em> (±1/2).</li>
+              <li><strong>Klechkowski :</strong> remplir par <em>(n + ℓ)</em> croissant, puis <em>n</em> croissant : <span class="font-mono text-[11px]">1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d…</span></li>
+              <li><strong>Pauli :</strong> max. 2 électrons de spins opposés par case quantique.</li>
+              <li><strong>Hund :</strong> occuper un maximum de cases d’une même sous-couche à spins parallèles avant d’apparier.</li>
+            </ul>
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-indigo-100 dark:border-indigo-900 p-4 space-y-1.5">
+              <div class="font-bold text-rose-600 dark:text-rose-400">Exceptions &amp; ions (classiques QCM) :</div>
+              <p><strong>Cr (Z = 24) :</strong> <span class="font-mono">1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵</span> (sous-couche 3d à demi remplie).</p>
+              <p><strong>Cu (Z = 29) :</strong> <span class="font-mono">1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰</span> (sous-couche 3d complète).</p>
+              <p><strong>Cations :</strong> on retire d’abord les électrons de plus grand <em>n</em> (<strong>4s avant 3d</strong>, même si 4s est écrit avant 3d) :</p>
+              <p class="font-mono text-xs">Cu²⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹ &nbsp;|&nbsp; Fe²⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ &nbsp;|&nbsp; Fe³⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵</p>
+            </div>
+          </div>
+        </div>
+
+<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-5 space-y-4">
+  <h3 class="text-base font-bold text-slate-900 dark:text-white">
+    Exemple pas-à-pas : couche de valence, électrons internes &amp; ordre de remplissage
+  </h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+    <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4 space-y-1.5">
+      <div class="font-bold text-indigo-600 dark:text-indigo-400">Germanium (Ge, Z = 32) — atome neutre</div>
+      <p><strong>Ordre de remplissage (Klechkowski) :</strong><br /><span class="font-mono text-xs">1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p²</span></p>
+      <p><strong>Couche externe (n = 4) :</strong> 4 électrons de valence (<span class="font-mono">4s² 4p²</span>). Les 28 autres électrons forment le cœur interne (couches n = 1, 2, 3).</p>
+    </div>
+    <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4 space-y-1.5">
+      <div class="font-bold text-emerald-600 dark:text-emerald-400">Solides ioniques &amp; ionocovalents — synthèse QCM</div>
+      <ul class="space-y-1 list-disc list-inside text-xs">
+        <li><strong>Électroneutralité :</strong> la somme des charges des cations et anions dans la maille est nulle.</li>
+        <li><strong>R<sub>C</sub> / R<sub>A</sub> :</strong> 0,155–0,225 → coord. 3 ; 0,225–0,414 → 4 (tétraédrique) ; 0,414–0,732 → 6 (octaédrique) ; &gt; 0,732 → 8 (cubique).</li>
+        <li><strong>Ionicité partielle :</strong> plus Δχ (différence d’électronégativité, échelle de Pauling) est grande, plus la liaison est ionique ; plus le cation est petit/chargé et l’anion gros, plus il y a polarisation/covalence.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+        <!-- Tableau CFC / HC / CC -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-3 px-4">Réseau</th>
+                <th class="py-3 px-4">Motifs / maille</th>
+                <th class="py-3 px-4">Coordinence</th>
+                <th class="py-3 px-4">Compacité</th>
+                <th class="py-3 px-4">Sites interstitiels</th>
+                <th class="py-3 px-4">Exemples</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="py-2.5 px-4 font-bold">CFC</td>
+                <td class="py-2.5 px-4 font-mono">4 (8×1/8 + 6×1/2)</td>
+                <td class="py-2.5 px-4">12</td>
+                <td class="py-2.5 px-4 font-mono font-bold">0,74</td>
+                <td class="py-2.5 px-4">4 octaédriques, 8 tétraédriques</td>
+                <td class="py-2.5 px-4">Cu, Al, Au, Ni, Fe-γ</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold">HC</td>
+                <td class="py-2.5 px-4 font-mono">6</td>
+                <td class="py-2.5 px-4">12</td>
+                <td class="py-2.5 px-4 font-mono font-bold">0,74</td>
+                <td class="py-2.5 px-4">6 octaédriques, 12 tétraédriques</td>
+                <td class="py-2.5 px-4">Mg, Zn, Ti-α</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold">CC</td>
+                <td class="py-2.5 px-4 font-mono">2 (8×1/8 + 1)</td>
+                <td class="py-2.5 px-4">8</td>
+                <td class="py-2.5 px-4 font-mono font-bold">0,68</td>
+                <td class="py-2.5 px-4">Sites plus déformés</td>
+                <td class="py-2.5 px-4">Fe-α, W, Na, Cr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Schémas SVG mailles CFC, CC, HC -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 text-center">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Maille CFC (4 atomes)</h4>
+            <svg viewBox="0 0 180 150" class="w-40 h-auto mx-auto" role="img" aria-label="Maille cubique à faces centrées">
+              <polygon points="35,45 105,45 140,20 70,20" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+              <polygon points="35,115 105,115 140,90 70,90" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+              <line x1="35" y1="45" x2="35" y2="115" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="105" y1="45" x2="105" y2="115" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="140" y1="20" x2="140" y2="90" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="70" y1="20" x2="70" y2="90" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+              <!-- Sommets -->
+              <circle cx="35" cy="45" r="7" fill="#4f46e5" /><circle cx="105" cy="45" r="7" fill="#4f46e5" />
+              <circle cx="140" cy="20" r="7" fill="#4f46e5" /><circle cx="70" cy="20" r="7" fill="#4f46e5" />
+              <circle cx="35" cy="115" r="7" fill="#4f46e5" /><circle cx="105" cy="115" r="7" fill="#4f46e5" />
+              <circle cx="140" cy="90" r="7" fill="#4f46e5" /><circle cx="70" cy="90" r="7" fill="#4f46e5" />
+              <!-- Centres des faces -->
+              <circle cx="70" cy="80" r="7" fill="#06b6d4" /><circle cx="105" cy="55" r="7" fill="#06b6d4" />
+              <circle cx="87.5" cy="32.5" r="7" fill="#06b6d4" /><circle cx="87.5" cy="102.5" r="7" fill="#06b6d4" />
+              <circle cx="52.5" cy="67.5" r="7" fill="#06b6d4" /><circle cx="122.5" cy="67.5" r="7" fill="#06b6d4" />
+            </svg>
+            <p class="text-[11px] text-slate-500 mt-1">Bleu : sommets (1/8) • Cyan : faces (1/2)</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 text-center">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Maille CC (2 atomes)</h4>
+            <svg viewBox="0 0 180 150" class="w-40 h-auto mx-auto" role="img" aria-label="Maille cubique centrée">
+              <polygon points="35,45 105,45 140,20 70,20" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+              <polygon points="35,115 105,115 140,90 70,90" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+              <line x1="35" y1="45" x2="35" y2="115" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="105" y1="45" x2="105" y2="115" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="140" y1="20" x2="140" y2="90" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="70" y1="20" x2="70" y2="90" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+              <circle cx="35" cy="45" r="7" fill="#4f46e5" /><circle cx="105" cy="45" r="7" fill="#4f46e5" />
+              <circle cx="140" cy="20" r="7" fill="#4f46e5" /><circle cx="70" cy="20" r="7" fill="#4f46e5" />
+              <circle cx="35" cy="115" r="7" fill="#4f46e5" /><circle cx="105" cy="115" r="7" fill="#4f46e5" />
+              <circle cx="140" cy="90" r="7" fill="#4f46e5" /><circle cx="70" cy="90" r="7" fill="#4f46e5" />
+              <!-- Centre -->
+              <circle cx="87.5" cy="67.5" r="8.5" fill="#f59e0b" />
+            </svg>
+            <p class="text-[11px] text-slate-500 mt-1">Bleu : sommets (1/8) • Orange : centre (1)</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 text-center">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Maille HC (6 atomes)</h4>
+            <svg viewBox="0 0 180 150" class="w-40 h-auto mx-auto" role="img" aria-label="Maille hexagonale compacte">
+              <polygon points="55,30 105,30 130,45 105,60 55,60 30,45" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+              <polygon points="55,95 105,95 130,110 105,125 55,125 30,110" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="30" y1="45" x2="30" y2="110" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="55" y1="60" x2="55" y2="125" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="105" y1="60" x2="105" y2="125" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="130" y1="45" x2="130" y2="110" stroke="#94a3b8" stroke-width="1.5" />
+              <circle cx="55" cy="30" r="6" fill="#4f46e5" /><circle cx="105" cy="30" r="6" fill="#4f46e5" />
+              <circle cx="130" cy="45" r="6" fill="#4f46e5" /><circle cx="105" cy="60" r="6" fill="#4f46e5" />
+              <circle cx="55" cy="60" r="6" fill="#4f46e5" /><circle cx="30" cy="45" r="6" fill="#4f46e5" />
+              <circle cx="80" cy="45" r="6" fill="#4f46e5" />
+              <circle cx="55" cy="95" r="6" fill="#4f46e5" /><circle cx="105" cy="95" r="6" fill="#4f46e5" />
+              <circle cx="130" cy="110" r="6" fill="#4f46e5" /><circle cx="105" cy="125" r="6" fill="#4f46e5" />
+              <circle cx="55" cy="125" r="6" fill="#4f46e5" /><circle cx="30" cy="110" r="6" fill="#4f46e5" />
+              <circle cx="80" cy="110" r="6" fill="#4f46e5" />
+              <!-- Plan B interne -->
+              <circle cx="65" cy="77" r="6.5" fill="#10b981" /><circle cx="95" cy="77" r="6.5" fill="#10b981" /><circle cx="80" cy="86" r="6.5" fill="#10b981" />
+            </svg>
+            <p class="text-[11px] text-slate-500 mt-1">Empilement compact ABAB</p>
+          </div>
+        </div>
+
+        <!-- Ioniques & Covalents -->
+        <div class="grid grid-cols-1 gap-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Solides covalents : Diamant vs Graphite</h3>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3">
+                <div class="font-bold text-indigo-600 dark:text-indigo-400">Diamant (sp³)</div>
+                <p class="text-slate-600 dark:text-slate-300 mt-1">Tétraédrique 3D rigide, très dur, isotrope, <strong>isolant électrique</strong> (grand gap).</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3">
+                <div class="font-bold text-emerald-600 dark:text-emerald-400">Graphite (sp²)</div>
+                <p class="text-slate-600 dark:text-slate-300 mt-1">Feuillets graphène liés par van der Waals, anisotrope, <strong>conducteur dans le plan</strong>, lubrifiant.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hybridation sp³ / sp² / sp -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              Hybridation des orbitales (sp³, sp², sp) : géométrie, liaisons σ / π &amp; propriétés
+            </h3>
+            <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">VSEPR • Liaison σ / π • Covalents</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            L’<strong>hybridation</strong> décrit la combinaison d’orbitales atomiques (<em>s</em> et <em>p</em>) pour former des orbitales hybrides orientées dans l’espace. Les liaisons simples reposent sur des recouvrements axiaux (<strong>liaisons σ</strong>), tandis que les orbitales <em>p</em> non hybridées peuvent former des <strong>liaisons π</strong> (recouvrement latéral) ou délocaliser des électrons.
+          </p>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="py-2.5 px-4">Hybridation</th>
+                  <th class="py-2.5 px-4">Orbitales combinées</th>
+                  <th class="py-2.5 px-4">Géométrie &amp; angle</th>
+                  <th class="py-2.5 px-4">Liaisons &amp; orbitales p libres</th>
+                  <th class="py-2.5 px-4">Exemples &amp; impact propriétés</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="py-2.5 px-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">sp³</td>
+                  <td class="py-2.5 px-4 font-mono">1s + 3p → 4 hybrides</td>
+                  <td class="py-2.5 px-4">Tétraédrique (~109,5°)</td>
+                  <td class="py-2.5 px-4">4 liaisons σ ; 0 orbitale p libre</td>
+                  <td class="py-2.5 px-4">Diamant (réseau 3D rigide, isolant), alcanes / chaînes saturées</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">sp²</td>
+                  <td class="py-2.5 px-4 font-mono">1s + 2p → 3 hybrides</td>
+                  <td class="py-2.5 px-4">Trigonale plane (~120°)</td>
+                  <td class="py-2.5 px-4">3 σ (dans le plan) + 1 orbitale p (π / délocalisation)</td>
+                  <td class="py-2.5 px-4">Graphite / graphène (feuillets plans, conduction dans le plan), alcènes (C=C)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono font-bold text-amber-600 dark:text-amber-400">sp</td>
+                  <td class="py-2.5 px-4 font-mono">1s + 1p → 2 hybrides</td>
+                  <td class="py-2.5 px-4">Linéaire (180°)</td>
+                  <td class="py-2.5 px-4">2 σ + 2 orbitales p libres (jusqu’à 2 liaisons π)</td>
+                  <td class="py-2.5 px-4">Liaisons triples (C≡C, C≡N), molécules linéaires (ex. CO₂, acétylène)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-3 text-xs text-amber-950 dark:text-amber-100">
+            <strong>Réflexe QCM :</strong> le nombre d’orbitales hybrides formées est égal au nombre d’orbitales atomiques mélangées (<em>sp³</em> = 4, <em>sp²</em> = 3, <em>sp</em> = 2). Une double liaison comprend 1 liaison σ + 1 liaison π ; une triple liaison comprend 1 liaison σ + 2 liaisons π.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPITRE III : DÉFAUTS & SOLIDES RÉELS (TRÈS DÉTAILLÉ)    -->
+    <!-- ========================================================= -->
+    <section id="panel-ch3" class="chapter-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
+            Chapitre III • Section approfondie
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Défauts 0D/1D/2D/3D • Silicates • Polymères • Aciers</span>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+            Défauts cristallins &amp; Solides réels
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+            Aucun solide réel n’est un cristal parfait. Les défauts sont classés par leur <strong>dimensionnalité</strong> (0D, 1D, 2D, 3D) et gouvernent la diffusion, la conductivité, la plasticité et le durcissement.
+          </p>
+        </div>
+
+        <!-- 1. DÉFAUTS 0D -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+            1. Défauts 0D (ponctuels) — échelle atomique
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Lacune & Interstitiel -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/60 dark:bg-slate-950/40">
+              <h4 class="font-bold text-sm mb-2">Lacune &amp; Auto-interstitiel</h4>
+              <svg viewBox="0 0 220 120" class="w-full h-auto mb-2" role="img" aria-label="Lacune et auto-interstitiel">
+                <!-- Grille atomes 4x3 -->
+                <g fill="#64748b">
+                  <circle cx="30" cy="25" r="9" /><circle cx="75" cy="25" r="9" /><circle cx="120" cy="25" r="9" /><circle cx="165" cy="25" r="9" />
+                  <circle cx="30" cy="60" r="9" /><circle cx="120" cy="60" r="9" /><circle cx="165" cy="60" r="9" />
+                  <circle cx="30" cy="95" r="9" /><circle cx="75" cy="95" r="9" /><circle cx="120" cy="95" r="9" /><circle cx="165" cy="95" r="9" />
+                </g>
+                <!-- Lacune -->
+                <circle cx="75" cy="60" r="9" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,2" />
+                <text x="75" y="63" text-anchor="middle" font-size="8" font-weight="700" fill="#ef4444">L</text>
+                <!-- Auto-interstitiel -->
+                <circle cx="142" cy="42" r="8" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" />
+                <text x="195" y="45" font-size="9" font-weight="700" fill="#b45309">Int.</text>
+              </svg>
+              <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Lacune (L) :</strong> site normalement occupé mais vide (favorise la diffusion). <strong>Auto-interstitiel :</strong> atome du réseau coincé entre deux sites (forte distorsion locale).</p>
+            </div>
+
+            <!-- Substitution & Insertion -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/60 dark:bg-slate-950/40">
+              <h4 class="font-bold text-sm mb-2">Atome étranger : Substitution vs Insertion</h4>
+              <svg viewBox="0 0 220 120" class="w-full h-auto mb-2" role="img" aria-label="Substitution et insertion">
+                <g fill="#64748b">
+                  <circle cx="30" cy="25" r="9" /><circle cx="75" cy="25" r="9" /><circle cx="120" cy="25" r="9" /><circle cx="165" cy="25" r="9" />
+                  <circle cx="30" cy="60" r="9" /><circle cx="120" cy="60" r="9" /><circle cx="165" cy="60" r="9" />
+                  <circle cx="30" cy="95" r="9" /><circle cx="75" cy="95" r="9" /><circle cx="120" cy="95" r="9" /><circle cx="165" cy="95" r="9" />
+                </g>
+                <!-- Substitution -->
+                <circle cx="75" cy="60" r="10.5" fill="#4f46e5" stroke="#312e81" stroke-width="1.5" />
+                <text x="75" y="63" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">S</text>
+                <!-- Insertion -->
+                <circle cx="142" cy="77" r="6" fill="#10b981" stroke="#047857" stroke-width="1.5" />
+                <text x="195" y="80" font-size="9" font-weight="700" fill="#047857">Ins.</text>
+              </svg>
+              <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Substitution (S) :</strong> remplace un atome hôte (ex. Zn dans Cu). <strong>Insertion (Ins.) :</strong> petit atome logé en site interstitiel (ex. C dans Fe).</p>
+            </div>
+
+            <!-- Schottky & Frenkel -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/60 dark:bg-slate-950/40">
+              <h4 class="font-bold text-sm mb-2">Cristaux ioniques : Schottky vs Frenkel</h4>
+              <svg viewBox="0 0 220 120" class="w-full h-auto mb-2" role="img" aria-label="Schottky et Frenkel">
+                <!-- Grille alternée + et - -->
+                <g font-size="9" font-weight="700" text-anchor="middle">
+                  <circle cx="30" cy="28" r="9" fill="#3b82f6" /><text x="30" y="31" fill="#fff">+</text>
+                  <circle cx="72" cy="28" r="9" fill="#ef4444" /><text x="72" y="31" fill="#fff">-</text>
+                  <circle cx="114" cy="28" r="9" fill="#3b82f6" /><text x="114" y="31" fill="#fff">+</text>
+                  <circle cx="156" cy="28" r="9" fill="#ef4444" /><text x="156" y="31" fill="#fff">-</text>
+                  <circle cx="198" cy="28" r="9" fill="#3b82f6" /><text x="198" y="31" fill="#fff">+</text>
+
+                  <!-- Schottky : paire vide -->
+                  <circle cx="30" cy="68" r="9" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3,2" />
+                  <circle cx="72" cy="68" r="9" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="3,2" />
+                  <text x="51" y="96" font-size="8.5" fill="#475569">Schottky</text>
+
+                  <circle cx="114" cy="68" r="9" fill="#ef4444" /><text x="114" y="71" fill="#fff">-</text>
+                  <!-- Frenkel : cation déplacé -->
+                  <circle cx="156" cy="68" r="9" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="3,2" />
+                  <circle cx="177" cy="48" r="7" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5" /><text x="177" y="51" fill="#fff" font-size="8">+</text>
+                  <circle cx="198" cy="68" r="9" fill="#ef4444" /><text x="198" y="71" fill="#fff">-</text>
+                  <text x="165" y="96" font-size="8.5" fill="#475569">Frenkel</text>
+                </g>
+              </svg>
+              <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Schottky :</strong> paire lacune cation + lacune anion. <strong>Frenkel :</strong> ion déplacé en site interstitiel laissant une lacune (électroneutralité conservée).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. DÉFAUTS 1D : DISLOCATIONS -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+            2. Défauts 1D (linéaires) — Dislocations coin, vis, mixte &amp; Frank-Read
+          </h3>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Dislocation coin -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40">
+              <h4 class="font-bold text-sm mb-2">Dislocation coin : demi-plan supplémentaire (<span class="font-mono">b ⊥ ξ</span>)</h4>
+              <svg viewBox="0 0 300 165" class="w-full h-auto mb-2" role="img" aria-label="Dislocation coin et circuit de Bürgers">
+                <g stroke="#64748b" stroke-width="2">
+                  <!-- Lignes verticales complètes -->
+                  <line x1="40" y1="20" x2="40" y2="140" />
+                  <line x1="90" y1="20" x2="90" y2="140" />
+                  <line x1="210" y1="20" x2="210" y2="140" />
+                  <line x1="260" y1="20" x2="260" y2="140" />
+                  <!-- Demi-plan supplémentaire -->
+                  <line x1="150" y1="20" x2="150" y2="85" stroke="#ef4444" stroke-width="3" />
+                  <!-- Lignes horizontales -->
+                  <line x1="40" y1="30" x2="260" y2="30" stroke-width="1.2" />
+                  <line x1="40" y1="60" x2="260" y2="60" stroke-width="1.2" />
+                  <line x1="40" y1="105" x2="260" y2="105" stroke-width="1.2" />
+                  <line x1="40" y1="135" x2="260" y2="135" stroke-width="1.2" />
+                </g>
+                <!-- Symbole ⊥ -->
+                <text x="150" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#ef4444">⊥</text>
+                <!-- Vecteur de Bürgers b -->
+                <line x1="120" y1="120" x2="175" y2="120" stroke="#4f46e5" stroke-width="3" marker-end="url(#arrIndigo)" />
+                <text x="148" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#4f46e5">Vecteur de Bürgers b ⊥ ligne ξ</text>
+              </svg>
+              <p class="text-xs text-slate-600 dark:text-slate-300">Un demi-plan atomique supplémentaire se termine dans le cristal (ligne de dislocation <strong>ξ</strong> perpendiculaire à l’écran). Le défaut de fermeture du circuit de Bürgers définit <strong>b</strong>, perpendiculaire à <strong>ξ</strong>.</p>
+            </div>
+
+            <!-- Dislocation vis & Frank-Read -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-3">
+              <h4 class="font-bold text-sm">Dislocation vis (<span class="font-mono">b ∥ ξ</span>), mixte &amp; source de Frank-Read</h4>
+              <svg viewBox="0 0 300 110" class="w-full h-auto" role="img" aria-label="Dislocation vis cisaillement hélicoïdal">
+                <polygon points="30,30 140,30 140,85 30,85" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5" />
+                <polygon points="140,20 260,20 260,75 140,75" fill="#cffafe" stroke="#0891b2" stroke-width="1.5" />
+                <line x1="140" y1="20" x2="140" y2="95" stroke="#ef4444" stroke-width="3" stroke-dasharray="4,3" />
+                <text x="140" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">Ligne ξ ∥ vecteur b (cisaillement)</text>
+                <text x="85" y="61" text-anchor="middle" font-size="10" font-weight="600" fill="#312e81">Plan décalé</text>
+                <text x="200" y="51" text-anchor="middle" font-size="10" font-weight="600" fill="#164e63">Rampe hélicoïdale</text>
+              </svg>
+              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+                <li><strong>Dislocation vis :</strong> déformation en rampe hélicoïdale, <strong>b ∥ ξ</strong>.</li>
+                <li><strong>Dislocation mixte :</strong> cas général (angle quelconque entre <strong>b</strong> et <strong>ξ</strong>).</li>
+                <li><strong>Source de Frank-Read :</strong> segment de dislocation ancré à deux points qui se courbe sous contrainte jusqu’à créer une boucle complète et régénérer le segment (multiplication des dislocations lors de l’écrouissage).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. DÉFAUTS 2D & 3D -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-3">
+            <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-400">3. Défauts 2D (surfaciques)</h3>
+            <svg viewBox="0 0 280 95" class="w-full h-auto" role="img" aria-label="Joint de grains">
+              <rect x="10" y="10" width="260" height="75" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+              <!-- Grain 1 lignes horizontales -->
+              <g stroke="#4f46e5" stroke-width="1.5" opacity="0.8">
+                <line x1="20" y1="25" x2="125" y2="25" /><line x1="20" y1="45" x2="135" y2="45" /><line x1="20" y1="65" x2="120" y2="65" />
+              </g>
+              <!-- Joint de grains -->
+              <path d="M 135 10 Q 120 45 140 85" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4,2" />
+              <!-- Grain 2 lignes inclinées -->
+              <g stroke="#0891b2" stroke-width="1.5" opacity="0.8">
+                <line x1="145" y1="75" x2="220" y2="20" /><line x1="175" y1="78" x2="250" y2="22" /><line x1="205" y1="78" x2="262" y2="35" />
+              </g>
+              <text x="65" y="81" font-size="9" font-weight="700" fill="#4f46e5">Grain 1</text>
+              <text x="200" y="81" font-size="9" font-weight="700" fill="#0891b2">Grain 2</text>
+            </svg>
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li><strong>Joints de grains :</strong> séparent des cristaux désorientés ; <em>bloquent les dislocations</em> (durcissement Hall-Petch) et favorisent la germination/diffusion.</li>
+              <li><strong>Mâcles :</strong> frontière de symétrie miroir entre deux réseaux identiques.</li>
+              <li><strong>Joints de phases &amp; surfaces libres :</strong> interfaces entre phases différentes ou surface externe.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-3">
+            <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-400">4. Défauts 3D (volumiques) &amp; Impact global</h3>
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+              <li><strong>Précipités :</strong> secondes phases fines dispersées → <strong>durcissement structural</strong> (freinent les dislocations).</li>
+              <li><strong>Inclusions :</strong> particules étrangères (souvent sites d’amorçage de fissures).</li>
+              <li><strong>Pores, cavités &amp; fissures :</strong> réduisent la section utile et la tenue mécanique (surtout en rupture fragile).</li>
+            </ul>
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 text-xs text-slate-700 dark:text-slate-300">
+              <strong>Résumé impact des défauts :</strong> diffusion accélérée (0D/2D) • résistivité électrique accrue (règle de Matthiessen) • plasticité permise par les dislocations (1D) • durcissement par blocage des dislocations (0D, 1D, 2D, 3D).
+            </div>
+          </div>
+        </div>
+
+        <!-- Silicates, Polymères & Aciers -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Silicates &amp; Verres</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Brique : tétraèdre <strong>[SiO₄]⁴⁻</strong>.</p>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li>Nésosilicates (isolés, O/Si = 4)</li>
+              <li>Inosilicates (chaînes, O/Si = 3)</li>
+              <li>Phyllosilicates (feuillets TOT, O/Si = 2,5)</li>
+              <li>Tectosilicates (3D, quartz, O/Si = 2)</li>
+              <li><strong>Verres :</strong> formateur SiO₂ vs modificateurs (Na₂O, CaO) qui cassent les ponts Si–O–Si.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Polymères</h3>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li><strong>Amorphes :</strong> <em>T<sub>g</sub></em> uniquement. <strong>Semi-cristallins :</strong> <em>T<sub>g</sub></em> + <em>T<sub>f</sub></em> (sphérolites).</li>
+              <li><strong>Familles :</strong> thermoplastiques, thermodurcissables, élastomères.</li>
+              <li><strong>↑ T<sub>g</sub> :</strong> cycles rigides, liaisons H, réticulation. <strong>↓ T<sub>g</sub> :</strong> plastifiants, chaînes souples.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Microstructures des aciers</h3>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li><strong>Ferrite (Fe-α) :</strong> réseau CC, très faible solubilité du carbone, ductile.</li>
+              <li><strong>Austénite (Fe-γ) :</strong> réseau CFC (haute température), plus grande solubilité du C.</li>
+              <li><strong>Cémentite (Fe₃C) :</strong> carbure de fer dur et fragile.</li>
+              <li><strong>Perlite :</strong> alternance lamellaire ferrite + cémentite.</li>
+            </ul>
+          </div>
+        </div>
+
+<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-5 space-y-4">
+  <h3 class="text-base font-bold text-slate-900 dark:text-white">
+    Polymères : comportement thermique (T<sub>g</sub> vs T<sub>f</sub>), tacticité &amp; copolymères
+  </h3>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-center">
+    <svg viewBox="0 0 340 180" class="w-full h-auto" role="img" aria-label="Évolution du volume spécifique ou enthalpie en fonction de la température pour polymère amorphe et semi-cristallin">
+      <line x1="45" y1="145" x2="315" y2="145" stroke="#64748b" stroke-width="2" />
+      <line x1="45" y1="145" x2="45" y2="20" stroke="#64748b" stroke-width="2" />
+      <text x="180" y="173" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Température T</text>
+      <text x="18" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90,18,82)">Volume / Enthalpie</text>
+
+      <!-- Polymère semi-cristallin -->
+      <path d="M 55 132 L 140 115 L 232 92 L 250 49 L 305 28" fill="none" stroke="#4f46e5" stroke-width="2.5" />
+      <line x1="140" y1="92" x2="140" y2="145" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3" />
+      <text x="140" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Tg</text>
+      <line x1="241" y1="70" x2="241" y2="145" stroke="#0891b2" stroke-width="1.2" stroke-dasharray="3,3" />
+      <text x="241" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="#0891b2">Tf</text>
+      <text x="55" y="28" font-size="10" font-weight="700" fill="#4f46e5">Semi-cristallin (Tg + Tf)</text>
+
+      <!-- Polymère amorphe -->
+      <path d="M 55 112 L 140 92 L 250 49 L 305 28" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5,3" />
+      <text x="55" y="42" font-size="10" font-weight="700" fill="#d97706">Amorphe (Tg seule, pas de Tf)</text>
+    </svg>
+
+    <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+      <li><strong>Tacticité :</strong> <em>isotactique</em> (groupements latéraux du même côté), <em>syndiotactique</em> (alternés), <em>atactique</em> (aléatoires — souvent amorphe).</li>
+      <li><strong>Copolymères :</strong> <em>statistique</em>, <em>alterné</em>, <em>à blocs</em> (segments A puis B), <em>greffé</em> (chaîne latérale d’un autre motif).</li>
+      <li><strong>Piège QCM :</strong> augmenter la cristallinité diminue généralement la transparence (diffusion lumineuse aux interfaces amorphe/cristal) et augmente rigidité et Tf.</li>
+    </ul>
+  </div>
+</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPITRE IV : PROPRIÉTÉS ÉLECTRIQUES                      -->
+    <!-- ========================================================= -->
+    <section id="panel-ch4" class="chapter-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+            Chapitre IV • Section enrichie &amp; calibrée QCM
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Bandes &amp; Fermi • σ(T) • Dopage n/p • Diélectriques</span>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+            Corrélations structure / propriétés électriques
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+            La conduction électrique dépend à la fois de la <strong>concentration en porteurs libres</strong> (électrons / trous) et de leur <strong>mobilité</strong> au sein du réseau cristallin.
+          </p>
+        </div>
+
+        <!-- 1. THÉORIE DES BANDES & NIVEAU DE FERMI -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+            1. Théorie des bandes d’énergie &amp; niveau de Fermi (E<sub>F</sub>)
+          </h3>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-5">
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 700 205" class="w-full min-w-[500px] h-auto" role="img" aria-label="Diagramme des bandes d'énergie avec niveau de Fermi">
+                <!-- Métal -->
+                <rect x="35" y="45" width="135" height="58" rx="6" fill="#38bdf8" fill-opacity="0.35" stroke="#0284c7" stroke-width="1.5" />
+                <rect x="35" y="76" width="135" height="65" rx="6" fill="#4f46e5" fill-opacity="0.55" stroke="#4f46e5" stroke-width="1.5" />
+                <line x1="28" y1="86" x2="177" y2="86" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3" />
+                <text x="102" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">BC (recouvrement)</text>
+                <text x="102" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BV</text>
+                <text x="102" y="164" text-anchor="middle" font-size="12" font-weight="800" class="fill-slate-800 dark:fill-slate-100">Métal (E<tspan baseline-shift="sub" font-size="75%">g</tspan> = 0)</text>
+                <text x="102" y="182" text-anchor="middle" font-size="10" fill="#64748b">E<tspan baseline-shift="sub" font-size="75%">F</tspan> dans la bande</text>
+
+                <!-- SC intrinsèque -->
+                <rect x="200" y="28" width="135" height="40" rx="6" fill="#38bdf8" fill-opacity="0.35" stroke="#0284c7" stroke-width="1.5" />
+                <rect x="200" y="102" width="135" height="42" rx="6" fill="#4f46e5" fill-opacity="0.55" stroke="#4f46e5" stroke-width="1.5" />
+                <line x1="193" y1="88" x2="342" y2="88" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3" />
+                <text x="267" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">BC (vide à 0 K)</text>
+                <text x="267" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">E<tspan baseline-shift="sub" font-size="75%">g</tspan> ≈ 1 eV (Si : 1,1 eV)</text>
+                <text x="267" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BV (pleine à 0 K)</text>
+                <text x="267" y="164" text-anchor="middle" font-size="12" font-weight="800" class="fill-slate-800 dark:fill-slate-100">SC intrinsèque</text>
+                <text x="267" y="182" text-anchor="middle" font-size="10" fill="#64748b">E<tspan baseline-shift="sub" font-size="75%">F</tspan> au milieu du gap</text>
+
+                <!-- SC dopé n / p -->
+                <rect x="365" y="28" width="135" height="40" rx="6" fill="#38bdf8" fill-opacity="0.35" stroke="#0284c7" stroke-width="1.5" />
+                <rect x="365" y="102" width="135" height="42" rx="6" fill="#4f46e5" fill-opacity="0.55" stroke="#4f46e5" stroke-width="1.5" />
+                <line x1="365" y1="81" x2="500" y2="81" stroke="#10b981" stroke-width="2" />
+                <text x="432" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">BC</text>
+                <text x="432" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">E<tspan baseline-shift="sub" font-size="75%">D</tspan> (dopage n, P/As)</text>
+                <line x1="365" y1="95" x2="500" y2="95" stroke="#f59e0b" stroke-width="2" />
+                <text x="432" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BV</text>
+                <text x="432" y="164" text-anchor="middle" font-size="12" font-weight="800" class="fill-slate-800 dark:fill-slate-100">SC dopé n / p</text>
+                <text x="432" y="182" text-anchor="middle" font-size="10" fill="#64748b">E<tspan baseline-shift="sub" font-size="75%">A</tspan> (dopage p, B/Ga) près BV</text>
+
+                <!-- Isolant -->
+                <rect x="530" y="18" width="135" height="36" rx="6" fill="#38bdf8" fill-opacity="0.35" stroke="#0284c7" stroke-width="1.5" />
+                <rect x="530" y="110" width="135" height="36" rx="6" fill="#4f46e5" fill-opacity="0.55" stroke="#4f46e5" stroke-width="1.5" />
+                <text x="597" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">BC</text>
+                <text x="597" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">E<tspan baseline-shift="sub" font-size="75%">g</tspan> grand (&gt; 3–4 eV)</text>
+                <text x="597" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BV</text>
+                <text x="597" y="164" text-anchor="middle" font-size="12" font-weight="800" class="fill-slate-800 dark:fill-slate-100">Isolant</text>
+                <text x="597" y="182" text-anchor="middle" font-size="10" fill="#64748b">Ex. : diamant, verres</text>
+              </svg>
+            </div>
+          </div>
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <strong>Formules clés QCM :</strong> conductivité <span class="font-mono font-bold">σ = 1/ρ = n·q·μₙ + p·q·μₚ</span> (en S·m⁻¹) • vitesse de dérive <span class="font-mono font-bold">v_d = μ · E</span> (très inférieure à la vitesse d’agitation thermique).
+          </div>
+        </div>
+
+        <!-- 2. CONDUCTEURS MÉTALLIQUES VS SEMI-CONDUCTEURS (EFFET DE T) -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+            2. Effet de la température T : Métal vs Semi-conducteur
+          </h3>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-2.5">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">Conducteurs métalliques &amp; Matthiessen</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                La densité d’électrons libres est quasi constante. Quand <strong>T ↑</strong>, l’amplitude des vibrations du réseau (<strong>phonons</strong>) augmente, ce qui réduit la mobilité μ et le libre parcours moyen :
+              </p>
+              <div class="font-mono text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 text-center">
+                ρ(T) = ρ<sub>thermique</sub>(T) + ρ<sub>défauts / impuretés</sub>
+              </div>
+              <p class="text-xs font-semibold text-rose-600 dark:text-rose-400">
+                Résultat : quand T ↑ → ρ ↑ et σ ↓ (pareil si on ajoute des défauts ou impuretés).
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-2.5">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">Semi-conducteurs intrinsèques &amp; extrinsèques</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Quand <strong>T ↑</strong>, l’agitation thermique fait passer beaucoup plus d’électrons de la BV vers la BC (création exponentielle de paires électron–trou) : cet effet domine largement la baisse de mobilité.
+              </p>
+              <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                Résultat : quand T ↑ → n, p ↑↑ → σ ↑ et ρ ↓ (comportement inverse d’un métal).
+              </p>
+              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside pt-1">
+                <li><strong>Dopage n</strong> (groupe 15 : P, As dans Si) : niveau donneur E<sub>D</sub> proche de BC, <strong>électrons majoritaires</strong>.</li>
+                <li><strong>Dopage p</strong> (groupe 13 : B, Ga dans Si) : niveau accepteur E<sub>A</sub> proche de BV, <strong>trous majoritaires</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. DIÉLECTRIQUES & POLARISATION -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+            3. Diélectriques &amp; mécanismes de polarisation
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Dans un diélectrique, pas de porteurs libres à longue distance : sous champ électrique, le matériau se polarise.</p>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="py-3 px-4">Type de polarisation</th>
+                  <th class="py-3 px-4">Mécanisme microscopique</th>
+                  <th class="py-3 px-4">Domaine de fréquence</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="py-2.5 px-4 font-bold">Électronique</td><td class="py-2.5 px-4">Déplacement du nuage électronique par rapport au noyau</td><td class="py-2.5 px-4">Toutes fréquences (jusqu’à l’optique / UV)</td></tr>
+                <tr><td class="py-2.5 px-4 font-bold">Ionique (atomique)</td><td class="py-2.5 px-4">Déplacement relatif des cations et anions</td><td class="py-2.5 px-4">Jusqu’à l’infrarouge</td></tr>
+                <tr><td class="py-2.5 px-4 font-bold">D’orientation (dipolaire)</td><td class="py-2.5 px-4">Alignement de dipôles permanents (ex. H₂O, polymères polaires)</td><td class="py-2.5 px-4">Basses fréquences / micro-ondes</td></tr>
+                <tr><td class="py-2.5 px-4 font-bold">Interfaciale</td><td class="py-2.5 px-4">Accumulation de charges aux joints de grains / interfaces</td><td class="py-2.5 px-4">Très basses fréquences</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPITRE V : PROPRIÉTÉS MÉCANIQUES                        -->
+    <!-- ========================================================= -->
+    <section id="panel-ch5" class="chapter-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+            Chapitre V • Section enrichie &amp; calibrée QCM
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Hooke • Enthalpie/Entropie • Viscoélasticité • Plasticité • Rupture</span>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+            Corrélations structure / propriétés mécaniques
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+            La réponse mécanique d’un matériau dépend de la nature des liaisons, de la microstructure (grains, phases, défauts), de la <strong>température</strong>, de la <strong>vitesse / durée de sollicitation</strong> et de la <strong>géométrie des défauts</strong>.
+          </p>
+        </div>
+
+        <!-- 1. ÉLASTICITÉ, LOI DE HOOKE & ENTHALPIE VS ENTROPIE -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+            1. Élasticité, loi de Hooke &amp; élasticité enthalpique vs entropique
+          </h3>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-5">
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 700 190" class="w-full min-w-[500px] h-auto" role="img" aria-label="Courbes contrainte-déformation élastique, ductile et fragile">
+                <!-- Axes gauche : Traction σ(ε) -->
+                <line x1="55" y1="155" x2="320" y2="155" stroke="#64748b" stroke-width="2" />
+                <line x1="55" y1="155" x2="55" y2="25" stroke="#64748b" stroke-width="2" />
+                <text x="188" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Déformation ε</text>
+                <text x="22" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90,22,90)">Contrainte σ</text>
+
+                <!-- Courbe ductile -->
+                <path d="M 55 155 L 115 95 Q 175 55 245 62 Q 275 68 295 85" fill="none" stroke="#4f46e5" stroke-width="2.5" />
+                <text x="245" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f46e5">Ductile (élasticité + plasticité)</text>
+
+                <!-- Courbe fragile -->
+                <path d="M 55 155 L 135 75" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5,3" />
+                <circle cx="135" cy="75" r="4" fill="#ef4444" />
+                <text x="175" y="112" font-size="10.5" font-weight="700" fill="#dc2626">Fragile (rupture précoce)</text>
+
+                <!-- Encadré droite : Comparatif enthalpique vs entropique -->
+                <rect x="365" y="25" width="328" height="135" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="520" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">Réflexe QCM : Enthalpie vs Entropie</text>
+                <text x="382" y="74" font-size="11" font-weight="700" fill="#0284c7">• Élasticité enthalpique (métaux, céramiques) :</text>
+                <text x="394" y="91" font-size="10.5" fill="#475569">Écartement des atomes → E élevé (70–400 GPa), ν ≈ 0,3.</text>
+                <text x="382" y="116" font-size="11" font-weight="700" fill="#059669">• Élasticité entropique (élastomères &gt; Tg) :</text>
+                <text x="394" y="133" font-size="10.5" fill="#475569">Dépliement des chaînes → E faible (MPa), ν ≈ 0,5,</text>
+                <text x="394" y="148" font-size="10.5" fill="#475569">la contrainte de rappel entropique croît avec T.</text>
+              </svg>
+            </div>
+          </div>
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <strong>Formules clés QCM :</strong> loi de Hooke <span class="font-mono font-bold">σ = E · ε</span> (en traction uniaxiale) • modules liés dans un solide isotrope : <span class="font-mono font-bold">E, G, K, ν</span> (pour un matériau isotrope, <span class="font-mono">E = 2G(1 + ν) = 3K(1 − 2ν)</span> ; avec <span class="font-mono">ν ≈ 0,5</span>, <span class="font-mono">K</span> est grand devant <span class="font-mono">G</span> : quasi-incompressibilité).
+          </div>
+        </div>
+
+        <!-- 2. VISCOÉLASTICITÉ & ANÉLASTICITÉ -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+            2. Viscoélasticité &amp; anélasticité (dépendance au temps et à T)
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/60 dark:bg-slate-950/40 space-y-1.5">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">Fluage</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                À <strong>contrainte σ constante</strong>, la déformation ε(t) augmente au cours du temps (accéléré par une température T élevée ou proche de T<sub>g</sub> / T<sub>f</sub>).
+              </p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/60 dark:bg-slate-950/40 space-y-1.5">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">Relaxation de contrainte</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                À <strong>déformation ε constante</strong> maintenue, la contrainte σ(t) diminue au cours du temps (réarrangement moléculaire / relaxation des chaînes).
+              </p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/60 dark:bg-slate-950/40 space-y-1.5">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">Anélasticité &amp; Amortissement</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                Déformation élastique non instantanée et réversible à long terme, associée à une <strong>hystérésis</strong> (dissipation d’énergie en chaleur lors d’un cycle).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PLASTICITÉ, SCHMIDT & 4 MÉCANISMES DE DURCISSEMENT -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+            3. Plasticité cristalline &amp; 4 mécanismes de durcissement
+          </h3>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-2.5">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">Glissement de dislocations &amp; loi de Schmid</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                La déformation plastique cristalline procède principalement par <strong>glissement de dislocations</strong> sur des <strong>systèmes de glissement</strong> (plan dense + direction dense). Le glissement s’amorce lorsque la cission résolue τ atteint la cission critique :
+              </p>
+              <div class="font-mono text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 text-center">
+                τ = σ · cos(φ) · cos(λ)
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                φ : angle entre la normale au plan de glissement et l’axe de traction ; λ : angle entre la direction de glissement et l’axe de traction.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40 space-y-2">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">Comment augmenter la limite d’élasticité R<sub>e</sub> ?</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Tout obstacle au mouvement des dislocations augmente la contrainte seuil d’écoulement plastique :
+              </p>
+              <ol class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1 list-decimal list-inside">
+                <li><strong>Écrouissage :</strong> multiplication et enchevêtrement des dislocations (ex. laminage à froid).</li>
+                <li><strong>Solution solide :</strong> champs de contrainte d’atomes en substitution ou insertion.</li>
+                <li><strong>Précipitation / dispersion :</strong> contournement ou cisaillement de fins précipités.</li>
+                <li><strong>Affinement des grains (Hall-Petch) :</strong> joints de grains plus nombreux bloquant les dislocations.</li>
+              </ol>
+              <p class="text-xs font-semibold text-amber-700 dark:text-amber-300 pt-1">
+                Compromis classique : durcir augmente souvent R<sub>e</sub> / R<sub>m</sub>, mais réduit l’allongement à rupture (ductilité).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. RUPTURE FRAGILE, DUCTILE & CRAZING -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+            4. Rupture fragile, rupture ductile &amp; crazing
+          </h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="py-3 px-4">Mode de rupture</th>
+                  <th class="py-3 px-4">Mécanisme &amp; faciès</th>
+                  <th class="py-3 px-4">Paramètre / Remarque QCM</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">Rupture fragile</td>
+                  <td class="py-2.5 px-4">Très faible plasticité globale, propagation rapide d’une fissure (clivage / décohésion), surface plane/brillante.</td>
+                  <td class="py-2.5 px-4">Contrôlée par la ténacité <strong>K<sub>Ic</sub></strong> / énergie critique <strong>G<sub>c</sub></strong> et la taille des défauts ; favorisée par basse T, forte vitesse ou entaille.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">Rupture ductile</td>
+                  <td class="py-2.5 px-4">Forte déformation plastique, <strong>striction</strong>, germination, croissance et coalescence de cavités (faciès à cupules).</td>
+                  <td class="py-2.5 px-4">Absorption d’énergie importante avant rupture finale ; fréquente dans les métaux ductiles.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">Crazing (polymères)</td>
+                  <td class="py-2.5 px-4">Formation de micro-zones fibrillées (« crazes ») où des fibrilles de polymère étiré pontent les lèvres d’une microfissure.</td>
+                  <td class="py-2.5 px-4">Spécifique de certains <strong>polymères vitreux</strong> (ex. PS, PMMA) sous contrainte de traction ; précède souvent la fissuration.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MÉTHODE ASHBY & CALCULS                                   -->
+    <!-- ========================================================= -->
+    <section id="panel-ashby" class="chapter-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+            Outils &amp; Applications • Annales QCM
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Indices de performance • Pentes log-log • Calculateurs</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-3">
+          Méthode Ashby &amp; Calculs d’examen
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+          Sur un diagramme d’Ashby en échelle <strong>log-log</strong>, une droite iso-performance pour un indice <em>M = E<sup>n</sup> / ρ</em> s’écrit <strong>log(E) = (1/n)·log(ρ) + (1/n)·log(M)</strong> : sa pente vaut donc <strong>1/n</strong>.
+        </p>
+
+        <!-- Diagramme d'Ashby interactif SVG -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-5 mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+              Diagramme d’Ashby interactif (log E vs log ρ)
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-ashby="1" class="ashby-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">
+                Traction (E/ρ, pente 1)
+              </button>
+              <button type="button" data-ashby="2" class="ashby-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition">
+                Flexion (E<sup>1/2</sup>/ρ, pente 2)
+              </button>
+              <button type="button" data-ashby="3" class="ashby-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition">
+                Plaque (E<sup>1/3</sup>/ρ, pente 3)
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 680 320" class="w-full min-w-[480px] h-auto" role="img" aria-label="Diagramme d'Ashby log E en fonction de log rho">
+              <rect x="65" y="25" width="580" height="245" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+              <g stroke="#cbd5e1" stroke-opacity="0.35" stroke-dasharray="4,4">
+                <line x1="210" y1="25" x2="210" y2="270" />
+                <line x1="355" y1="25" x2="355" y2="270" />
+                <line x1="500" y1="25" x2="500" y2="270" />
+                <line x1="65" y1="86" x2="645" y2="86" />
+                <line x1="65" y1="147" x2="645" y2="147" />
+                <line x1="65" y1="208" x2="645" y2="208" />
+              </g>
+              <text x="355" y="302" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Masse volumique ρ (kg/m³) — échelle log</text>
+              <text x="24" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="#475569" transform="rotate(-90,24,148)">Module d’Young E (GPa) — échelle log</text>
+
+              <ellipse cx="155" cy="215" rx="52" ry="26" fill="#38bdf8" fill-opacity="0.28" stroke="#0284c7" stroke-width="1.5" />
+              <text x="155" y="219" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Mousses</text>
+              <ellipse cx="290" cy="185" rx="68" ry="28" fill="#a78bfa" fill-opacity="0.28" stroke="#7c3aed" stroke-width="1.5" />
+              <text x="290" y="189" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Polymères</text>
+              <ellipse cx="320" cy="95" rx="60" ry="24" fill="#34d399" fill-opacity="0.28" stroke="#059669" stroke-width="1.5" />
+              <text x="320" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">Composites</text>
+              <ellipse cx="485" cy="120" rx="62" ry="30" fill="#fbbf24" fill-opacity="0.28" stroke="#d97706" stroke-width="1.5" />
+              <text x="485" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Métaux</text>
+              <ellipse cx="470" cy="58" rx="65" ry="22" fill="#f87171" fill-opacity="0.28" stroke="#dc2626" stroke-width="1.5" />
+              <text x="470" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Céramiques</text>
+
+              <line id="ashbyLine" x1="120" y1="255" x2="540" y2="55" stroke="#4f46e5" stroke-width="3" stroke-dasharray="8,5" />
+              <text id="ashbyLineLabel" x="345" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">
+                Pente = 1 (M = E/ρ) — Meilleurs matériaux en haut à gauche
+              </text>
+            </svg>
+          </div>
+        </div>
+
+<div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mb-8">
+  <table class="w-full text-sm text-left border-collapse">
+    <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+      <tr>
+        <th class="py-3 px-4">Objectif (minimiser la masse m)</th>
+        <th class="py-3 px-4">Indice à maximiser</th>
+        <th class="py-3 px-4">Pente sur log(prop.) vs log(ρ)</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Tirant rigide (rigidité en traction)</td>
+        <td class="py-2.5 px-4 font-mono">E / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">1</td>
+      </tr>
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Poutre rigide (rigidité en flexion)</td>
+        <td class="py-2.5 px-4 font-mono">E<sup>1/2</sup> / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">2</td>
+      </tr>
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Plaque rigide (rigidité en flexion)</td>
+        <td class="py-2.5 px-4 font-mono">E<sup>1/3</sup> / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">3</td>
+      </tr>
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Tirant résistant (limite élastique σ<sub>e</sub>)</td>
+        <td class="py-2.5 px-4 font-mono">σ<sub>e</sub> / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">1</td>
+      </tr>
+      <tr>
+        <td class="py-2.5 px-4 font-semibold">Poutre résistante en flexion</td>
+        <td class="py-2.5 px-4 font-mono">σ<sub>e</sub><sup>2/3</sup> / ρ</td>
+        <td class="py-2.5 px-4 font-mono font-bold">3/2 (1,5)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+        <!-- 3 mini-calculateurs -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 bg-slate-50/50 dark:bg-slate-950/40">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">1. Masse volumique d’une maille</h3>
+            <p class="text-xs text-slate-500 font-mono">ρ = (n · M) / (N<sub>A</sub> · V)</p>
+            <p class="text-xs text-slate-500">CFC, CC : V = a³ • HC (c/a idéal) : V = 3√2 · a³</p>
+            <div class="space-y-2 text-xs">
+              <label class="block">Maille :
+                <select id="calcMailleType" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5">
+                  <option value="4">CFC (n = 4)</option>
+                  <option value="2">CC (n = 2)</option>
+                  <option value="6">HC (n = 6)</option>
+                </select>
+              </label>
+              <label class="block">M (g/mol) :
+                <input id="calcM" type="number" step="0.1" value="63.5" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+              </label>
+              <label class="block">a (Å) :
+                <input id="calcA" type="number" step="0.01" value="3.61" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+              </label>
+            </div>
+            <div id="calcRhoOut" class="pt-2 text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400">ρ ≈ 8,96 g/cm³</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 bg-slate-50/50 dark:bg-slate-950/40">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">2. Cission résolue (Schmid)</h3>
+            <p class="text-xs text-slate-500 font-mono">τ = σ · cos(φ) · cos(λ)</p>
+            <div class="space-y-2 text-xs">
+              <label class="block">σ (MPa) :
+                <input id="calcSigma" type="number" step="1" value="100" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+              </label>
+              <label class="block">φ (°) :
+                <input id="calcPhi" type="number" step="1" value="45" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+              </label>
+              <label class="block">λ (°) :
+                <input id="calcLambda" type="number" step="1" value="45" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+              </label>
+            </div>
+            <div id="calcTauOut" class="pt-2 text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400">τ ≈ 50,0 MPa</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 bg-slate-50/50 dark:bg-slate-950/40">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">3. Rupture fragile (K<sub>Ic</sub>)</h3>
+            <p class="text-xs text-slate-500 font-mono">σ<sub>c</sub> = K<sub>Ic</sub> / (Y · √(π · a))</p>
+            <div class="space-y-2 text-xs">
+              <label class="block">K<sub>Ic</sub> (MPa·m<sup>1/2</sup>) :
+                <input id="calcKic" type="number" step="0.5" value="30" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+              </label>
+              <label class="block">Y :
+                <input id="calcY" type="number" step="0.05" value="1.12" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+              </label>
+              <label class="block">a (mm) :
+                <input id="calcCrack" type="number" step="0.5" value="2" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+              </label>
+            </div>
+            <div id="calcSigCOut" class="pt-2 text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400">σ<sub>c</sub> ≈ 337,9 MPa</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PROCÉDÉS                                                  -->
+    <!-- ========================================================= -->
+    <section id="panel-procedes" class="chapter-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-4">
+          Procédés d’élaboration et de mise en forme
+        </h2>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-3 px-4">Procédé</th>
+                <th class="py-3 px-4">Matériaux</th>
+                <th class="py-3 px-4">Principe &amp; Point clé QCM</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td class="py-2.5 px-4 font-bold">Frittage</td><td class="py-2.5 px-4">Céramiques, métaux</td><td class="py-2.5 px-4">Consolidation de poudres <em>sous</em> la température de fusion par diffusion.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">Laminage</td><td class="py-2.5 px-4">Métaux</td><td class="py-2.5 px-4">Déformation plastique entre cylindres (tôles, écrouissage à froid).</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">Forgeage</td><td class="py-2.5 px-4">Métaux</td><td class="py-2.5 px-4">Déformation sous presse/marteau, fibrage favorable en fatigue.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">Moulage / Fonderie</td><td class="py-2.5 px-4">Métaux</td><td class="py-2.5 px-4">Coulée liquide dans un moule (formes complexes, risque de retassure).</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">Extrusion</td><td class="py-2.5 px-4">Polymères, métaux</td><td class="py-2.5 px-4">Poussée continue à travers une filière (tubes, profilés).</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">Injection</td><td class="py-2.5 px-4">Thermoplastiques</td><td class="py-2.5 px-4">Matière fondue injectée dans un moule fermé (grande série).</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">Thermoformage</td><td class="py-2.5 px-4">Thermoplastiques</td><td class="py-2.5 px-4">Plaque chauffée puis mise en forme sous vide / pression.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">RTM</td><td class="py-2.5 px-4">Composites</td><td class="py-2.5 px-4">Injection de résine liquide à travers un renfort sec en moule fermé.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">Ciment (clinker + gypse)</td><td class="py-2.5 px-4">Liants minéraux</td><td class="py-2.5 px-4">Cuisson calcaire+argile → clinker ; le <strong>gypse</strong> régule la prise (hydratation).</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">Trempe &amp; revenu</td><td class="py-2.5 px-4">Aciers</td><td class="py-2.5 px-4">Trempe → martensite (dure/fragile) ; revenu → restaure la ténacité.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QCM (+2 / -1 / 0)                                         -->
+    <!-- ========================================================= -->
+    <section id="panel-qcm" class="chapter-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 mb-2">
+              Barème : +2 bonne • -1 mauvaise • 0 passée
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              Entraînement QCM — 30 questions
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-5 py-3">
+            <div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Score actuel</div>
+              <div id="qcmScore" class="text-2xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400">0 / 60</div>
+            </div>
+            <button id="resetQcmBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-6" id="qcmFilters">
+          <button type="button" data-filter="all" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">Toutes (30)</button>
+          <button type="button" data-filter="ch1-2" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. I–II</button>
+          <button type="button" data-filter="ch3" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. III (Défauts &amp; Polymères)</button>
+          <button type="button" data-filter="ch4" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. IV</button>
+          <button type="button" data-filter="ch5" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. V &amp; Ashby</button>
+          <button type="button" data-filter="procedes" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Procédés</button>
+        </div>
+
+        <div id="qcmContainer" class="space-y-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Navigation par onglets
+    const tabs = document.querySelectorAll('.nav-tab');
+    const panels = document.querySelectorAll('.chapter-panel');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach((t) => {
+          t.classList.remove('tab-active');
+          if (t.dataset.tab !== 'qcm') {
+            t.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+          }
+        });
+        tab.classList.add('tab-active');
+        if (target !== 'qcm') {
+          tab.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+        }
+        panels.forEach((panel) => panel.classList.toggle('hidden', panel.id !== `panel-${target}`));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Thème clair / sombre
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    function syncThemeIcon() {
+      themeIcon.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+    }
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      syncThemeIcon();
+    });
+    syncThemeIcon();
+
+    // Diagramme d'Ashby interactif
+    const ashbyBtns = document.querySelectorAll('.ashby-btn');
+    const ashbyLine = document.getElementById('ashbyLine');
+    const ashbyLineLabel = document.getElementById('ashbyLineLabel');
+    const ashbyConfigs = {
+      '1': { x1: 120, y1: 255, x2: 540, y2: 55, label: 'Pente = 1 (M = E/ρ) — Traction légère rigide' },
+      '2': { x1: 189, y1: 265, x2: 431, y2: 35, label: 'Pente = 2 (M = E¹/²/ρ) — Poutre légère rigide' },
+      '3': { x1: 227, y1: 268, x2: 393, y2: 30, label: 'Pente = 3 (M = E¹/³/ρ) — Plaque légère rigide' }
+    };
+    ashbyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cfg = ashbyConfigs[btn.dataset.ashby];
+        if (!cfg) return;
+        ashbyBtns.forEach((b) => b.className = 'ashby-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition');
+        btn.className = 'ashby-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
+        ashbyLine.setAttribute('x1', cfg.x1);
+        ashbyLine.setAttribute('y1', cfg.y1);
+        ashbyLine.setAttribute('x2', cfg.x2);
+        ashbyLine.setAttribute('y2', cfg.y2);
+        ashbyLineLabel.textContent = cfg.label;
+      });
+    });
+
+    // Mini-calculateurs
+    function updateCalculators() {
+      const n = parseFloat(document.getElementById('calcMailleType')?.value || '4');
+      const M = parseFloat(document.getElementById('calcM')?.value || '63.5');
+      const aAng = parseFloat(document.getElementById('calcA')?.value || '3.61');
+      const aCm = aAng * 1e-8;
+      if (aCm > 0) {
+        const rho = (n * M) / (6.02214076e23 * (n === 6 ? 3 * Math.SQRT2 : 1) * Math.pow(aCm, 3));
+        document.getElementById('calcRhoOut').textContent = `ρ ≈ ${rho.toFixed(2).replace('.', ',')} g/cm³`;
+      }
+
+      const sigma = parseFloat(document.getElementById('calcSigma')?.value || '100');
+      const phi = parseFloat(document.getElementById('calcPhi')?.value || '45');
+      const lam = parseFloat(document.getElementById('calcLambda')?.value || '45');
+      const tau = sigma * Math.cos((phi * Math.PI) / 180) * Math.cos((lam * Math.PI) / 180);
+      document.getElementById('calcTauOut').textContent = `τ ≈ ${tau.toFixed(1).replace('.', ',')} MPa`;
+
+      const kic = parseFloat(document.getElementById('calcKic')?.value || '30');
+      const Y = parseFloat(document.getElementById('calcY')?.value || '1.12');
+      const aM = parseFloat(document.getElementById('calcCrack')?.value || '2') * 1e-3;
+      if (Y > 0 && aM > 0) {
+        const sigC = kic / (Y * Math.sqrt(Math.PI * aM));
+        document.getElementById('calcSigCOut').innerHTML = `σ<sub>c</sub> ≈ ${sigC.toFixed(1).replace('.', ',')} MPa`;
+      }
+    }
+    ['calcMailleType', 'calcM', 'calcA', 'calcSigma', 'calcPhi', 'calcLambda', 'calcKic', 'calcY', 'calcCrack'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updateCalculators);
+    });
+    updateCalculators();
+
+    // Banque de 30 QCM
+    const questions = [
+      { id: 1, group: 'ch1-2', chapter: 'Chap. II • Atomistique', prompt: 'Quelle est la configuration électronique à l’état fondamental du cuivre (Cu, Z = 29) ?', options: ['1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁹', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁸ 4p¹', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹ 4d¹⁰'], correctIndex: 1, explanation: 'Exception classique : la sous-couche 3d complète (3d¹⁰) stabilise l’atome avec un seul électron 4s.' },
+      { id: 2, group: 'ch1-2', chapter: 'Chap. II • Atomistique', prompt: 'Quelle est la configuration électronique de l’ion Cu²⁺ ?', options: ['1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁸', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁷'], correctIndex: 2, explanation: 'On retire d’abord l’électron 4s¹ puis un électron 3d → 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹.' },
+      { id: 3, group: 'ch1-2', chapter: 'Chap. II • Atomistique', prompt: 'Quelle est la configuration électronique du chrome (Cr, Z = 24) ?', options: ['1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁴', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴ 4p²'], correctIndex: 1, explanation: 'Le demi-remplissage 3d⁵ est plus stable.' },
+      { id: 4, group: 'ch1-2', chapter: 'Chap. II • Métaux', prompt: 'Combien de motifs appartiennent en propre à une maille CFC ?', options: ['2', '4', '6', '8'], correctIndex: 1, explanation: '8 sommets × 1/8 + 6 faces × 1/2 = 4 motifs.' },
+      { id: 5, group: 'ch1-2', chapter: 'Chap. II • Métaux', prompt: 'Quelle est la compacité d’un empilement compact (CFC ou HC) ?', options: ['0,52', '0,68', '0,74', '0,90'], correctIndex: 2, explanation: 'Compacité maximale des sphères dures : ≈ 0,74 (CC : 0,68).' },
+      { id: 6, group: 'ch1-2', chapter: 'Chap. II • Covalents', prompt: 'Quelle proposition distingue correctement diamant et graphite ?', options: ['Diamant sp² conducteur, graphite sp³ isolant', 'Diamant sp³ isolant 3D, graphite sp² conducteur en feuillets', 'Les deux sont sp³', 'Le graphite est purement ionique'], correctIndex: 1, explanation: 'Diamant = sp³ 3D isolant ; Graphite = sp² feuillets conducteur dans le plan.' },
+      { id: 7, group: 'ch3', chapter: 'Chap. III • Défauts 0D', prompt: 'Qu’est-ce qu’un défaut de Schottky dans un cristal ionique ?', options: ['Un ion en site interstitiel laissant une lacune', 'Une paire lacune cationique + lacune anionique', 'Une dislocation coin', 'Un joint de grain'], correctIndex: 1, explanation: 'Schottky = paire de lacunes (cation + anion) ; Frenkel = ion déplacé en interstitiel.' },
+      { id: 8, group: 'ch3', chapter: 'Chap. III • Défauts 0D', prompt: 'Qu’est-ce qu’un défaut de Frenkel dans un cristal ionique ?', options: ['Un ion déplacé en site interstitiel laissant une lacune', 'Deux lacunes voisines de signes opposés', 'Une mâcle', 'Un précipité'], correctIndex: 0, explanation: 'Le défaut de Frenkel déplace un ion de son site normal vers un site interstitiel.' },
+      { id: 9, group: 'ch3', chapter: 'Chap. III • Défauts 1D', prompt: 'Pour une dislocation coin, le vecteur de Bürgers b est :', options: ['Parallèle à la ligne ξ', 'Perpendiculaire à la ligne ξ', 'Nul', 'Toujours à 30°'], correctIndex: 1, explanation: 'Dislocation coin : b ⊥ ξ (dislocation vis : b ∥ ξ).' },
+      { id: 10, group: 'ch3', chapter: 'Chap. III • Défauts 1D', prompt: 'Pour une dislocation vis, le vecteur de Bürgers b est :', options: ['Perpendiculaire à ξ', 'Parallèle à ξ', 'Nul', 'Perpendiculaire au cristal entier'], correctIndex: 1, explanation: 'Dans une dislocation vis, le cisaillement hélicoïdal donne b ∥ ξ.' },
+      { id: 11, group: 'ch3', chapter: 'Chap. III • Défauts 2D', prompt: 'Quel est le rôle principal des joints de grains sur la limite d’élasticité ?', options: ['Ils suppriment la plasticité', 'Ils bloquent les dislocations (durcissement Hall-Petch)', 'Ils abaissent toujours Re', 'Aucun effet'], correctIndex: 1, explanation: 'Plus les grains sont fins, plus les joints de grains freinent les dislocations.' },
+      { id: 12, group: 'ch3', chapter: 'Chap. III • Polymères', prompt: 'Un polymère semi-cristallin possède :', options: ['Uniquement Tf', 'Uniquement Tg', 'À la fois Tg et Tf', 'Aucune transition'], correctIndex: 2, explanation: 'Phase amorphe → Tg ; phase cristalline → Tf.' },
+      { id: 13, group: 'ch3', chapter: 'Chap. III • Polymères', prompt: 'Quel facteur ABAISSE la température de transition vitreuse Tg ?', options: ['Ajout d’un plastifiant', 'Réticulation forte', 'Cycles aromatiques rigides', 'Liaisons hydrogène'], correctIndex: 0, explanation: 'Un plastifiant augmente le volume libre et la mobilité des chaînes.' },
+      { id: 14, group: 'ch4', chapter: 'Chap. IV • Électricité', prompt: 'Quand T augmente, la conductivité électrique σ :', options: ['Diminue (métal) et augmente (semi-conducteur)', 'Augmente (métal) et diminue (SC)', 'Augmente dans les deux', 'Diminue dans les deux'], correctIndex: 0, explanation: 'Métal : phonons ↑ → σ ↓. Semi-conducteur : porteurs ↑ → σ ↑.' },
+      { id: 15, group: 'ch4', chapter: 'Chap. IV • Semi-conducteurs', prompt: 'Le dopage du Si (groupe 14) par du phosphore (groupe 15) donne un dopage :', options: ['Type p', 'Type n', 'Intrinsèque', 'Isolant'], correctIndex: 1, explanation: 'P est donneur d’électrons (dopage n).' },
+      { id: 16, group: 'ch5', chapter: 'Chap. V • Élasticité', prompt: 'L’élasticité d’un élastomère au-dessus de Tg est principalement :', options: ['Enthalpique', 'Entropique', 'Ionique', 'Électrique'], correctIndex: 1, explanation: 'Dépliement des chaînes macromoléculaires (ν ≈ 0,5).' },
+      { id: 17, group: 'ch5', chapter: 'Chap. V • Plasticité', prompt: 'Le facteur de Schmid cos(φ)cos(λ) est maximal pour :', options: ['φ=0°, λ=0°', 'φ=90°, λ=0°', 'φ=45°, λ=45°', 'φ=60°, λ=30°'], correctIndex: 2, explanation: 'cos(45°)² = 0,5 (valeur maximale).' },
+      { id: 18, group: 'ch5', chapter: 'Chap. V • Ashby', prompt: 'Sur log(E) vs log(ρ), quelle pente correspond à une poutre légère rigide (E¹/²/ρ) ?', options: ['1/2', '1', '2', '3'], correctIndex: 2, explanation: 'log(E) = 2·log(ρ) + 2·log(M) → pente 2.' },
+      { id: 19, group: 'procedes', chapter: 'Procédés • Composites', prompt: 'Quel procédé injecte une résine liquide à travers un renfort sec en moule fermé ?', options: ['Extrusion', 'RTM', 'Thermoformage', 'Frittage'], correctIndex: 1, explanation: 'RTM = Resin Transfer Molding.' },
+      { id: 20, group: 'procedes', chapter: 'Procédés • Ciment', prompt: 'Quel est le rôle du gypse ajouté au clinker ?', options: ['Rendre transparent', 'Réguler la prise', 'Augmenter la conductivité', 'Remplacer l’eau'], correctIndex: 1, explanation: 'Le gypse évite une prise éclair des aluminates.' },
+      { id: 21, group: 'ch1-2', chapter: 'Chap. I • Bases', prompt: 'Qu’est-ce qui caractérise un solide amorphe (comme un verre) ?', options: ['Absence totale d’ordre à toute échelle', 'Ordre périodique à longue distance', 'Absence d’ordre à longue distance mais présence d’un ordre local', 'Uniquement des liaisons métalliques'], correctIndex: 2, explanation: 'Un verre n’a pas d’ordre périodique à longue distance, mais conserve un ordre local (ex. tétraèdres SiO₄).' },
+      { id: 22, group: 'ch1-2', chapter: 'Chap. I • Liaisons', prompt: 'Dans un polymère thermoplastique, quelles liaisons sont les plus faibles ?', options: ['Les liaisons covalentes le long de la chaîne', 'Les interactions interchaînes (van der Waals / liaisons H)', 'Les liaisons dans le noyau des atomes', 'Toutes les liaisons ont la même énergie'], correctIndex: 1, explanation: 'Les liaisons interchaînes sont faibles (quelques kJ/mol) comparées aux liaisons covalentes du squelette.' },
+      { id: 23, group: 'ch3', chapter: 'Chap. III • Polymères', prompt: 'Un polymère purement amorphe présente :', options: ['Une température de transition vitreuse Tg mais pas de fusion Tf', 'Une fusion Tf mais pas de Tg', 'Toujours Tg et Tf', 'Ni Tg ni Tf'], correctIndex: 0, explanation: 'Sans phase cristalline, il n’y a pas de fusion cristalline Tf, mais une transition vitreuse Tg.' },
+      { id: 24, group: 'ch3', chapter: 'Chap. III • Aciers', prompt: 'Quelle phase de l’acier correspond à une solution solide d’insertion de carbone dans le fer CC (Fe-α) à faible solubilité ?', options: ['L’austénite', 'La ferrite', 'La cémentite', 'Le graphite'], correctIndex: 1, explanation: 'La ferrite (Fe-α) a une structure cubique centrée et une très faible solubilité du carbone.' },
+      { id: 25, group: 'ch4', chapter: 'Chap. IV • Conducteurs', prompt: 'Selon la règle de Matthiessen, l’ajout d’impuretés ou de défauts dans un métal :', options: ['Diminue la résistivité à toutes températures', 'Augmente la résistivité résiduelle', 'Annule la résistivité thermique', 'Transforme le métal en semi-conducteur'], correctIndex: 1, explanation: 'ρ = ρ_thermique + ρ_défauts/impuretés : les défauts diffusent les électrons et augmentent ρ.' },
+      { id: 26, group: 'ch4', chapter: 'Chap. IV • Diélectriques', prompt: 'Quel mécanisme de polarisation subsiste généralement aux très hautes fréquences (jusqu’au domaine optique) ?', options: ['Polarisation interfaciale', 'Polarisation d’orientation des dipôles', 'Polarisation électronique', 'Conduction ionique'], correctIndex: 2, explanation: 'Le nuage électronique est léger et peut suivre des champs de très haute fréquence contrairement aux dipôles/ions.' },
+      { id: 27, group: 'ch5', chapter: 'Chap. V • Viscoélasticité', prompt: 'Le fluage correspond à :', options: ['Une diminution de contrainte à déformation constante', 'Une augmentation de déformation dans le temps à contrainte constante', 'Une rupture fragile instantanée', 'Une transformation de phase martensitique'], correctIndex: 1, explanation: 'Fluage : σ constante et ε(t) croît au cours du temps ; relaxation : ε constante et σ(t) décroît.' },
+      { id: 28, group: 'ch5', chapter: 'Chap. V • Durcissement', prompt: 'Lequel de ces mécanismes n’est PAS un mécanisme de durcissement augmentant la limite d’élasticité d’un cristal ?', options: ['L’écrouissage', 'L’affinement de la taille des grains', 'La mise en solution solide', 'L’augmentation de la taille des grains sans autre changement'], correctIndex: 3, explanation: 'Grossir les grains diminue la densité de joints de grains (loi de Hall-Petch) et tend à abaisser la limite d’élasticité.' },
+      { id: 29, group: 'ch5', chapter: 'Chap. V • Rupture', prompt: 'Le phénomène de crazing s’observe typiquement dans :', options: ['Les métaux cubiques centrés à haute température', 'Certains polymères vitreux sous traction', 'Les verres de silice pure à 0 K', 'Les alliages à mémoire de forme'], correctIndex: 1, explanation: 'Le crazing correspond à l’apparition de micro-zones fibrillées dans certains polymères vitreux soumis à une traction.' },
+      { id: 30, group: 'procedes', chapter: 'Procédés • Métallurgie', prompt: 'Quel traitement thermique suit souvent la trempe d’un acier pour restaurer de la ténacité ?', options: ['Le revenu', 'La fusion complète', 'Le laminage à froid', 'La nitruration gazeuse uniquement'], correctIndex: 0, explanation: 'La trempe forme une martensite dure mais fragile ; le revenu réduit cette fragilité tout en conservant une bonne résistance.' }
+    ];
+
+    const userAnswers = {};
+    let activeFilter = 'all';
+    const qcmContainer = document.getElementById('qcmContainer');
+    const qcmScoreEl = document.getElementById('qcmScore');
+
+    function computeScore() {
+      let score = 0;
+      questions.forEach((q) => {
+        const chosen = userAnswers[q.id];
+        if (chosen === undefined || chosen === 'skip') return;
+        score += chosen === q.correctIndex ? 2 : -1;
+      });
+      qcmScoreEl.textContent = `${score > 0 ? '+' : ''}${score} / ${questions.length * 2}`;
+    }
+
+    // Mélange l’ordre des réponses (Fisher-Yates) en suivant la bonne
+    function shuffleOptions() {
+      questions.forEach((q) => {
+        const correct = q.options[q.correctIndex];
+        for (let i = q.options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+        }
+        q.correctIndex = q.options.indexOf(correct);
+      });
+    }
+
+    function renderQcm() {
+      qcmContainer.innerHTML = '';
+      const visible = activeFilter === 'all' ? questions : questions.filter((q) => q.group === activeFilter);
+      visible.forEach((q) => {
+        const chosen = userAnswers[q.id];
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40';
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2 mb-2';
+        header.innerHTML = `
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${q.chapter}</span>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono text-slate-500">Q${q.id}/${questions.length}</span>
+            <button type="button" data-skip="${q.id}" class="skip-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              ${chosen === 'skip' ? 'Passée (0 pt)' : 'Passer (0 pt)'}
+            </button>
+          </div>
+        `;
+        const prompt = document.createElement('p');
+        prompt.className = 'font-bold text-slate-900 dark:text-white mb-3 text-sm sm:text-base';
+        prompt.textContent = q.prompt;
+
+        const optsGrid = document.createElement('div');
+        optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition ';
+          if (chosen === undefined) cls += 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400';
+          else if (chosen === 'skip') cls += idx === q.correctIndex ? 'border-emerald-400 bg-emerald-50/60 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200' : 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 text-slate-500';
+          else if (idx === q.correctIndex) cls += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
+          else if (idx === chosen) cls += 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+          else cls += 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 text-slate-400';
+          btn.className = cls;
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            userAnswers[q.id] = idx;
+            computeScore();
+            renderQcm();
+          });
+          optsGrid.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(prompt);
+        card.appendChild(optsGrid);
+        card.querySelector('.skip-btn').addEventListener('click', () => {
+          userAnswers[q.id] = 'skip';
+          computeScore();
+          renderQcm();
+        });
+
+        if (chosen !== undefined) {
+          const isSkip = chosen === 'skip';
+          const isOk = chosen === q.correctIndex;
+          const fb = document.createElement('div');
+          fb.className = `mt-3 p-3.5 rounded-xl text-xs sm:text-sm ${
+            isSkip ? 'bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
+              : isOk ? 'bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100'
+                : 'bg-rose-100/70 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100'
+          }`;
+          fb.innerHTML = `<strong>${isSkip ? 'Passée (0 pt) :' : isOk ? 'Bonne réponse (+2 pts) :' : 'Mauvaise réponse (-1 pt) :'}</strong> ${q.explanation}`;
+          card.appendChild(fb);
+        }
+        qcmContainer.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.qcm-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.qcm-filter').forEach((b) => b.className = 'qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition');
+        btn.className = 'qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition';
+        renderQcm();
+      });
+    });
+
+    document.getElementById('resetQcmBtn').addEventListener('click', () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      shuffleOptions();
+      computeScore();
+      renderQcm();
+    });
+
+    shuffleOptions();
+    computeScore();
+    renderQcm();
+  </script>
+</body>
+</html>
