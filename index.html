@@ -41,6 +41,38 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Fiche réflexe */
+    .fr-container { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; color:#1e293b; box-shadow:0 2px 8px rgba(15,23,42,.05); }
+    .fr-header { margin-bottom:16px; }
+    .fr-title { margin:0 0 4px; font-size:1.25rem; font-weight:700; color:#0f172a; }
+    .fr-subtitle { margin:0; font-size:.9rem; color:#64748b; }
+    .fr-tabs { display:flex; flex-wrap:wrap; gap:8px; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:16px; }
+    .fr-tab { background:#f1f5f9; border:1px solid #cbd5e1; color:#334155; padding:7px 14px; border-radius:8px; font-size:.9rem; font-weight:600; cursor:pointer; transition:background .15s,color .15s; }
+    .fr-tab:hover { background:#e2e8f0; }
+    .fr-tab.is-active { background:#2563eb; border-color:#2563eb; color:#fff; }
+    .fr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+    .fr-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px; }
+    .fr-card h3 { margin:0 0 8px; font-size:1rem; font-weight:700; color:#0f172a; }
+    .fr-card ul, .fr-card ol { margin:0; padding-left:18px; line-height:1.55; font-size:.92rem; }
+    .fr-card ul { list-style:disc; }
+    .fr-card ol { list-style:decimal; }
+    .fr-card li + li { margin-top:6px; }
+    .fr-callout, .fr-formula { margin-top:12px; padding:10px 12px; border-radius:8px; font-size:.9rem; }
+    .fr-callout { background:#eff6ff; border-left:4px solid #2563eb; color:#1e3a8a; }
+    .fr-formula { background:#0f172a; color:#f8fafc; font-family:ui-monospace,SFMono-Regular,monospace; text-align:center; font-weight:600; }
+    .dark .fr-container { background:#0f172a; border-color:#1e293b; color:#e2e8f0; }
+    .dark .fr-title, .dark .fr-card h3 { color:#fff; }
+    .dark .fr-subtitle { color:#94a3b8; }
+    .dark .fr-tabs { border-color:#1e293b; }
+    .dark .fr-tab { background:#1e293b; border-color:#334155; color:#cbd5e1; }
+    .dark .fr-tab.is-active { background:#2563eb; border-color:#2563eb; color:#fff; }
+    .dark .fr-card { background:#020617; border-color:#1e293b; }
+    .dark .fr-callout { background:#172554; color:#dbeafe; }
+    .fr-example { margin-top:14px; padding:12px 14px; border-radius:8px; background:#fefce8; border:1px solid #fde047; border-left:4px solid #eab308; color:#713f12; font-size:.9rem; line-height:1.5; }
+    .fr-example ul { margin:6px 0 0; padding-left:18px; list-style:disc; }
+    .fr-example li + li { margin-top:6px; }
+    .dark .fr-example { background:#2a2105; border-color:#854d0e; border-left-color:#eab308; color:#fef9c3; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -96,6 +128,9 @@
         </button>
         <button data-tab="procedes" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           Procédés
+        </button>
+        <button data-tab="fiche" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Fiche réflexe
         </button>
         <button data-tab="qcm" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-100/80 dark:bg-amber-900/30 text-amber-900 dark:text-amber-200 hover:bg-amber-200/80 dark:hover:bg-amber-900/50 transition">
           QCM (+2/-1/0)
@@ -252,21 +287,52 @@
         </h2>
 
         <!-- Méthode configuration électronique -->
-        <div class="rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-5 space-y-3">
-          <h3 class="text-lg font-bold text-indigo-900 dark:text-indigo-200">Méthode complète de configuration électronique</h3>
+        <div class="rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-5 space-y-4">
+          <h3 class="text-lg font-bold text-indigo-900 dark:text-indigo-200">
+            Nombres quantiques, règle de Klechkowski &amp; configuration électronique
+          </h3>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-            <ul class="space-y-1.5 list-disc list-inside">
-              <li><strong>4 nombres quantiques :</strong> <em>n</em> (couche ≥ 1), <em>ℓ</em> (0 à n−1 : s, p, d, f), <em>m<sub>ℓ</sub></em> (−ℓ à +ℓ), <em>m<sub>s</sub></em> (±1/2).</li>
-              <li><strong>Klechkowski :</strong> remplir par <em>(n + ℓ)</em> croissant, puis <em>n</em> croissant : <span class="font-mono text-[11px]">1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d…</span></li>
-              <li><strong>Pauli :</strong> max. 2 électrons de spins opposés par case quantique.</li>
-              <li><strong>Hund :</strong> occuper un maximum de cases d’une même sous-couche à spins parallèles avant d’apparier.</li>
-            </ul>
-            <div class="rounded-xl bg-white dark:bg-slate-900 border border-indigo-100 dark:border-indigo-900 p-4 space-y-1.5">
-              <div class="font-bold text-rose-600 dark:text-rose-400">Exceptions &amp; ions (classiques QCM) :</div>
-              <p><strong>Cr (Z = 24) :</strong> <span class="font-mono">1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵</span> (sous-couche 3d à demi remplie).</p>
-              <p><strong>Cu (Z = 29) :</strong> <span class="font-mono">1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰</span> (sous-couche 3d complète).</p>
-              <p><strong>Cations :</strong> on retire d’abord les électrons de plus grand <em>n</em> (<strong>4s avant 3d</strong>, même si 4s est écrit avant 3d) :</p>
-              <p class="font-mono text-xs">Cu²⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹ &nbsp;|&nbsp; Fe²⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ &nbsp;|&nbsp; Fe³⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵</p>
+            <!-- Nombres quantiques -->
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-indigo-100 dark:border-indigo-900 p-4 space-y-2">
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">Les 4 nombres quantiques (identité d’un électron)</div>
+              <ul class="space-y-1.5 list-disc list-inside">
+                <li><strong><em>n</em> (principal, entier ≥ 1) :</strong> couche électronique / taille de l’orbitale (ex. <em>n</em> = 3 → 3e couche).</li>
+                <li><strong><em>ℓ</em> (azimutal / secondaire, entier de 0 à <em>n</em> − 1) :</strong> forme de l’orbitale et type de sous-couche :
+                  <span class="font-mono text-xs">ℓ = 0 → s</span>,
+                  <span class="font-mono text-xs">ℓ = 1 → p</span>,
+                  <span class="font-mono text-xs">ℓ = 2 → d</span>,
+                  <span class="font-mono text-xs">ℓ = 3 → f</span>.
+                  <em>Ex. pour n = 2 : ℓ peut valoir 0 (2s) ou 1 (2p), jamais 2.</em>
+                </li>
+                <li><strong><em>m<sub>ℓ</sub></em> (magnétique, entier de −<em>ℓ</em> à +<em>ℓ</em>) :</strong> orientation dans l’espace, soit <strong>2<em>ℓ</em> + 1</strong> cases quantiques (ex. pour <em>p</em>, <em>ℓ</em> = 1 → <em>m<sub>ℓ</sub></em> ∈ {−1, 0, +1} → 3 cases).</li>
+                <li><strong><em>m<sub>s</sub></em> (spin, +1/2 ou −1/2) :</strong> orientation du spin ; <strong>Pauli</strong> interdit que deux électrons d’un même atome aient les 4 nombres identiques (max. 2 électrons par case, de spins opposés).</li>
+                <li><strong>Règle de Hund :</strong> occuper un maximum de cases d’une même sous-couche à spins parallèles avant d’apparier.</li>
+              </ul>
+            </div>
+
+            <!-- Règle de Klechkowski & exceptions -->
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-indigo-100 dark:border-indigo-900 p-4 space-y-2">
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">Règle de Klechkowski (ordre de remplissage)</div>
+              <p>
+                On remplit d’abord les sous-couches à valeur de <strong>(<em>n</em> + <em>ℓ</em>) croissante</strong>. En cas d’égalité de <em>(n + ℓ)</em>, on remplit celle de plus petit <strong><em>n</em></strong> en premier.
+              </p>
+              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/70 p-2.5 text-xs space-y-1">
+                <div><strong>Exemples de comparaison (<em>n</em> + <em>ℓ</em>) :</strong></div>
+                <div>• <strong>4s</strong> : <em>n</em> = 4, <em>ℓ</em> = 0 → <em>n + ℓ</em> = <strong>4</strong></div>
+                <div>• <strong>3d</strong> : <em>n</em> = 3, <em>ℓ</em> = 2 → <em>n + ℓ</em> = <strong>5</strong> (rempli <em>après</em> 4s)</div>
+                <div>• <strong>4p</strong> : <em>n</em> = 4, <em>ℓ</em> = 1 → <em>n + ℓ</em> = <strong>5</strong>, mais <em>n</em> = 3 &lt; 4 → <strong>3d avant 4p</strong></div>
+              </div>
+              <p class="font-mono text-[11px] bg-indigo-50 dark:bg-indigo-950/60 p-2 rounded-lg">
+                1s (1) → 2s (2) → 2p (3) → 3s (3) → 3p (4) → 4s (4) → 3d (5) → 4p (5) → 5s (5) → 4d (6)
+              </p>
+              <div class="pt-1 border-t border-slate-100 dark:border-slate-800 space-y-1 text-xs">
+                <div class="font-bold text-rose-600 dark:text-rose-400">Exceptions &amp; ions (Hund + retrait en 4s d’abord) :</div>
+                <p><strong>Cr (Z = 24) :</strong> <span class="font-mono">1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵</span> </p>
+                <p><strong>Cu (Z = 29) :</strong> <span class="font-mono">1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰</span></p>
+                <p><strong>Cations :</strong> on enlève d’abord les électrons de couche <em>n</em> la plus haute (<strong>4s avant 3d</strong>, même si 4s est écrit avant 3d) :</p>
+                <p class="font-mono">Fe²⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶<br />Fe³⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵<br />Cu²⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹</p>
+              </div>
             </div>
           </div>
         </div>
@@ -468,8 +534,25 @@
             </table>
           </div>
 
-          <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-3 text-xs text-amber-950 dark:text-amber-100">
-            <strong>Réflexe QCM :</strong> le nombre d’orbitales hybrides formées est égal au nombre d’orbitales atomiques mélangées (<em>sp³</em> = 4, <em>sp²</em> = 3, <em>sp</em> = 2). Une double liaison comprend 1 liaison σ + 1 liaison π ; une triple liaison comprend 1 liaison σ + 2 liaisons π.
+          <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-4 text-xs sm:text-sm text-amber-950 dark:text-amber-100 space-y-2.5">
+            <div class="font-bold">Réflexe QCM — Hybridation &amp; comptage des liaisons σ / π (avec exemples)</div>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li>
+                <strong>Nombre d’orbitales hybrides :</strong> toujours égal au nombre d’orbitales atomiques combinées :
+                <span class="font-mono text-xs">1s + 3p → 4 sp³</span>,
+                <span class="font-mono text-xs">1s + 2p → 3 sp²</span>,
+                <span class="font-mono text-xs">1s + 1p → 2 sp</span>.
+              </li>
+              <li>
+                <strong>Liaison simple (ex. C–C dans l’éthane C₂H₆ ou le diamant) :</strong> <strong>1 liaison σ</strong> (recouvrement axial). Dans le diamant, chaque carbone en <em>sp³</em> forme 4 liaisons σ tétraédriques (~109,5°).
+              </li>
+              <li>
+                <strong>Liaison double (ex. C=C dans l’éthylène C₂H₄ ou le graphite) :</strong> <strong>1 liaison σ + 1 liaison π</strong>. Chaque carbone en <em>sp²</em> a 3 orbitales hybrides planes (~120°) pour les liaisons σ et 1 orbitale <em>p</em> perpendiculaire pour la liaison π (ou la délocalisation électronique).
+              </li>
+              <li>
+                <strong>Liaison triple (ex. C≡C dans l’acétylène C₂H₂) :</strong> <strong>1 liaison σ + 2 liaisons π</strong>. Chaque carbone en <em>sp</em> a 2 orbitales hybrides linéaires (180°) pour les σ et 2 orbitales <em>p</em> orthogonales pour les 2 liaisons π.
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1235,45 +1318,188 @@
     <!-- ========================================================= -->
     <!-- QCM (+2 / -1 / 0)                                         -->
     <!-- ========================================================= -->
+    <section id="panel-fiche" class="chapter-panel hidden space-y-6">
+<section id="fiche-reflexe-module" class="fr-container" aria-label="Fiche réflexe des 4 angles morts">
+  <header class="fr-header">
+    <h2 class="fr-title">Fiche Réflexe — Les 4 angles morts</h2>
+    <p class="fr-subtitle">L'essentiel + exemples tirés des annales MATINGE (barème +2 / -1 / 0)</p>
+  </header>
+
+  <div class="fr-tabs" role="tablist">
+    <button class="fr-tab is-active" role="tab" aria-selected="true" data-fr-tab="thermique">1. Thermique</button>
+    <button class="fr-tab" role="tab" aria-selected="false" data-fr-tab="ashby">2. Ashby (Algèbre)</button>
+    <button class="fr-tab" role="tab" aria-selected="false" data-fr-tab="procedes">3. Procédés</button>
+    <button class="fr-tab" role="tab" aria-selected="false" data-fr-tab="fluage">4. Fluage</button>
+  </div>
+
+  <!-- 1. Propriétés thermiques -->
+  <div class="fr-panel is-active" data-fr-panel="thermique" role="tabpanel">
+    <div class="fr-grid">
+      <div class="fr-card">
+        <h3>Conductivité thermique (λ)</h3>
+        <ul>
+          <li><strong>Porteurs :</strong> électrons libres (dominants dans les <em>métaux</em>) + phonons (vibrations du réseau, dominants dans les <em>céramiques/polymères</em>).</li>
+          <li><strong>Hiérarchie :</strong> Métaux &gt; Céramiques cristallines &gt; Polymères.</li>
+          <li><strong>Structure :</strong> Cristal &gt; Amorphe (moins de diffusion des phonons dans un réseau ordonné).</li>
+        </ul>
+      </div>
+      <div class="fr-card">
+        <h3>Capacité calorifique massique (C<sub>m</sub>)</h3>
+        <ul>
+          <li>Quantifie l'énergie thermique stockée par unité de masse.</li>
+          <li><strong>Loi de Dulong et Petit :</strong> capacité molaire ≈ 3R ⇒ C<sub>m</sub> est <strong>inversement proportionnelle</strong> à la masse molaire <em>M</em>.</li>
+          <li><strong>Exemple clé :</strong> C<sub>m</sub>(Al, 27 g/mol) &gt; C<sub>m</sub>(Fe, 56 g/mol).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fr-example">
+      <strong>Exemples d'annales :</strong>
+      <ul>
+        <li><em>QCM 2021-2022 (Q16) :</em> À température ambiante, la capacité calorifique massique <code>C<sub>M</sub></code> (en J·K⁻¹·kg⁻¹) de l'aluminium est supérieure à celle du fer car <code>C<sub>M</sub></code> dépend de la quantité de particules à chauffer, donc de la masse atomique de l'élément.</li>
+        <li><em>QCM 2020-2021 (Q16) :</em> La conduction thermique par phonons et électrons libres est plus faible dans les polymères que dans les métaux, et plus élevée dans un cristal que dans un amorphe.</li>
+        <li><em>QCM 2022-2023 (Q15) :</em> Pour diminuer les pertes thermiques avec <code>IP = 1 / (λ · ρ · C<sub>M</sub>)</code> sur au moins 3 familles, on retrouve par exemple mousse de carbone, vermiculite et béton.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. Méthode algébrique d'Ashby -->
+  <div class="fr-panel" data-fr-panel="ashby" role="tabpanel" hidden>
+    <div class="fr-card">
+      <h3>Méthode en 3 étapes</h3>
+      <ol>
+        <li>Écrire la fonction <strong>objectif</strong> (ex. minimiser la masse <em>m</em>) et la <strong>contrainte</strong> (ex. rigidité, résistance ou charge maximale imposée).</li>
+        <li><strong>Éliminer la variable libre</strong> (épaisseur <em>e</em>, rayon <em>R</em>, section <em>S</em>) pour isoler l'indice de performance <em>IP</em>.</li>
+        <li><strong>Passer au logarithme</strong> pour obtenir l'équation d'une droite <code>log(y) = a · log(x) + b</code> dans le repère demandé.</li>
+      </ol>
+      <div class="fr-callout">
+        <strong>Piège classique (pente négative) :</strong> Si <code>IP = 1 / (ρ · C<sub>m</sub> · λ²)</code>, alors sur le graphe <code>log(ρ·C<sub>m</sub>) = f(log λ)</code> :<br>
+        <code>log(ρ·C<sub>m</sub>) = -2 · log(λ) - log(IP)</code> → <strong>pente = -2</strong>.
+      </div>
+    </div>
+    <div class="fr-example">
+      <strong>Exemples d'annales :</strong>
+      <ul>
+        <li><em>QCM 2023-2024 (Q13) :</em> Avec <code>IP = 1 / (ρ · C<sub>m</sub> · λ²)</code>, la pente de la droite iso-performance sur un graphe <code>ρ·C<sub>m</sub></code> en fonction de <code>λ</code> vaut <strong>-2</strong>.</li>
+        <li><em>QCM 2022-2023 (Q16) :</em> Pour l'indice <code>R<sub>e</sub><sup>0,5</sup> / ρ</code> sur un graphe <code>R<sub>e</sub> = f(ρ)</code> en échelle log-log, on a <code>log(R<sub>e</sub>) = 2·log(ρ) + 2·log(IP)</code>, soit une pente égale à <strong>2</strong>.</li>
+        <li><em>QCM 2021-2022 (Q17) :</em> Pour des pieds de table cylindriques de hauteur <code>h</code> et charge max <code>F<sub>max</sub></code> où <code>m = π·ρ·h·√(4·h²·F<sub>max</sub> / (π³·E))</code>, l'indice lié à la masse est <code>√E / ρ</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. Procédés & Recyclabilité -->
+  <div class="fr-panel" data-fr-panel="procedes" role="tabpanel" hidden>
+    <div class="fr-grid">
+      <div class="fr-card">
+        <h3>Ciment & Haut-fourneau</h3>
+        <ul>
+          <li><strong>Ciment (liant hydraulique) :</strong> durcit par réaction chimique avec l'eau (même sous l'eau).</li>
+          <li><strong>Clinker :</strong> aluminates (C<sub>3</sub>A, C<sub>4</sub>AF) très rapides freinés par le <strong>gypse</strong> ; silicate C<sub>3</sub>S pour la résistance mécanique.</li>
+          <li><strong>Haut-fourneau :</strong> pyrométallurgie, réaction de <strong>réduction</strong> du minerai Fe<sub>2</sub>O<sub>3</sub>.</li>
+        </ul>
+      </div>
+      <div class="fr-card">
+        <h3>Composites, Injection & Recyclage</h3>
+        <ul>
+          <li><strong>RTM :</strong> petites/moyennes séries, basse pression, fibres placées <em>avant</em> l'injection de résine.</li>
+          <li><strong>Injection haute pression :</strong> trémie → vis hélicoïdale → buse → moule. <strong>Incompatible</strong> avec les fibres longues (casse par cisaillement).</li>
+          <li><strong>Recyclabilité :</strong> les <strong>métaux et alliages</strong> arrivent en tête.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fr-example">
+      <strong>Exemples d'annales :</strong>
+      <ul>
+        <li><em>QCM 2024-2025 (Q18-20) :</em> Le haut-fourneau relève de la <strong>pyrométallurgie</strong> ; le <strong>RTM</strong> consiste à placer un tissu renforçant dans un moule puis injecter une résine thermodurcissable (+ durcisseur/catalyseur) ; un <strong>liant hydraulique</strong> durcit par réaction chimique avec l'eau, y compris sous l'eau.</li>
+        <li><em>QCM 2022-2023 (Q17 &amp; Q19) :</em> Les phases du clinker n'ont <em>pas</em> les mêmes cinétiques d'hydratation (les aluminates réagissent très vite et sont régulés par le gypse) ; en RTM, la résine et les fibres ne sont pas introduites simultanément dans le moule.</li>
+        <li><em>QCM 2023-2024 (Q20) :</em> L'injection à haute pression est notamment utilisée pour des composites à matrice thermoplastique.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. Courbes de fluage -->
+  <div class="fr-panel" data-fr-panel="fluage" role="tabpanel" hidden>
+    <div class="fr-grid">
+      <div class="fr-card">
+        <h3>Calcul du module d'Young à t = 0</h3>
+        <p>À partir de la déformation instantanée <code>ε₀</code> sous charge constante <code>F</code> et section <code>S</code> :</p>
+        <div class="fr-formula">σ = F / S &nbsp;&nbsp;puis&nbsp;&nbsp; E = σ / ε₀</div>
+      </div>
+      <div class="fr-card">
+        <h3>Les 3 composantes de déformation</h3>
+        <ul>
+          <li><strong>Élastique :</strong> instantanée et réversible à la décharge.</li>
+          <li><strong>Anélastique (viscoélastique) :</strong> différée dans le temps mais <em>réversible</em> après décharge.</li>
+          <li><strong>Plastique / visqueuse :</strong> déformation <em>résiduelle permanente</em> après décharge complète.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fr-example">
+      <strong>Exemples d'annales :</strong>
+      <ul>
+        <li><em>QCM 2022-2023 (Q8-9) :</em> Sur une éprouvette de polymère de section <code>S = 100 mm²</code> (<code>10⁻⁴ m²</code>) soumise à <code>F = 100 N</code> (<code>σ = 1 MPa</code>), si <code>ε₀ = 0,1 %</code> (<code>10⁻³</code>) à <code>t = 0</code>, alors <code>E = 1 MPa / 10⁻³ = 1 GPa</code> (1000 MPa) ; la courbe met en évidence successivement les comportements <strong>élastique, anélastique et plastique</strong>.</li>
+        <li><em>QCM 2017 (Q19-20) :</em> Sur les courbes de fluage de membrane Nafion® à 40 °C (65 % RH, contrainte 1,55 MPa), on identifie un comportement <strong>viscoélastique</strong> et on lit la déformation instantanée initiale pour calculer le module d'Young.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+    </section>
+
     <section id="panel-qcm" class="chapter-panel hidden space-y-6">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 mb-2">
-              Barème : +2 bonne • -1 mauvaise • 0 passée
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              Entraînement QCM — 35 questions
-            </h2>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-5 py-3">
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
             <div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Score actuel</div>
-              <div id="qcmScore" class="text-2xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400">0 / 70</div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 mb-2">
+                Barème : +2 bonne • -1 mauvaise • 0 sans réponse
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Entraînement QCM — 40 questions (Annales)</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Banque construite à partir des annales (2015–2025) et des notions clés du cours, triée par fréquence et typologie.
+              </p>
             </div>
-            <button id="resetQcmBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-600 transition">
-              Réinitialiser
-            </button>
+            <div class="flex flex-wrap items-center gap-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-5 py-3">
+              <div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Score actuel</div>
+                <div class="text-2xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400"><span id="qcmScore">0</span> / <span id="qcmMaxScore">80</span></div>
+              </div>
+              <button type="button" id="resetQcmBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+                Réinitialiser
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="flex flex-wrap items-center gap-2 mb-6" id="qcmFilters">
-          <button type="button" data-filter="all" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">Toutes (35)</button>
-          <button type="button" data-filter="ch1-2" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. I–II</button>
-          <button type="button" data-filter="ch3" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. III (Défauts &amp; Polymères)</button>
-          <button type="button" data-filter="ch4" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. IV</button>
-          <button type="button" data-filter="ch5" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Ch. V &amp; Ashby</button>
-          <button type="button" data-filter="procedes" class="qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Procédés</button>
-        </div>
+          <!-- Filtres par catégorie d'annales -->
+          <div class="flex flex-wrap items-center gap-2" id="qcmFilters">
+            <button type="button" data-filter="all" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">Toutes (40)</button>
+            <button type="button" data-filter="classiques" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Grands classiques (14)</button>
+            <button type="button" data-filter="pieges" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cas particuliers &amp; pièges (13)</button>
+            <button type="button" data-filter="pointus" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Questions pointues (13)</button>
+          </div>
 
-        <div id="qcmContainer" class="space-y-5"></div>
+          <!-- Conteneur des questions -->
+          <div id="qcmContainer" class="space-y-5"></div>
+        </div>
       </div>
     </section>
 
   </main>
 
   <script>
+    // Sous-onglets de la fiche réflexe
+    document.querySelectorAll('.fr-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.fr-tab').forEach((t) => {
+          t.classList.toggle('is-active', t === tab);
+          t.setAttribute('aria-selected', String(t === tab));
+        });
+        document.querySelectorAll('.fr-panel').forEach((p) => {
+          const on = p.dataset.frPanel === tab.dataset.frTab;
+          p.classList.toggle('is-active', on);
+          p.hidden = !on;
+        });
+      });
+    });
+
     // Navigation par onglets
     const tabs = document.querySelectorAll('.nav-tab');
     const panels = document.querySelectorAll('.chapter-panel');
@@ -1361,159 +1587,719 @@
     });
     updateCalculators();
 
-    // Banque de 35 QCM
-    const questions = [
-      { id: 1, group: 'ch1-2', chapter: 'Chap. II • Atomistique', prompt: 'Quelle est la configuration électronique à l’état fondamental du cuivre (Cu, Z = 29) ?', options: ['1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁹', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁸ 4p¹', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹ 4d¹⁰'], correctIndex: 1, explanation: 'Exception classique : la sous-couche 3d complète (3d¹⁰) stabilise l’atome avec un seul électron 4s.' },
-      { id: 2, group: 'ch1-2', chapter: 'Chap. II • Atomistique', prompt: 'Quelle est la configuration électronique de l’ion Cu²⁺ ?', options: ['1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁸', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁷'], correctIndex: 2, explanation: 'On retire d’abord l’électron 4s¹ puis un électron 3d → 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹.' },
-      { id: 3, group: 'ch1-2', chapter: 'Chap. II • Atomistique', prompt: 'Quelle est la configuration électronique du chrome (Cr, Z = 24) ?', options: ['1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁴', '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴ 4p²'], correctIndex: 1, explanation: 'Le demi-remplissage 3d⁵ est plus stable.' },
-      { id: 4, group: 'ch1-2', chapter: 'Chap. II • Métaux', prompt: 'Combien de motifs appartiennent en propre à une maille CFC ?', options: ['2', '4', '6', '8'], correctIndex: 1, explanation: '8 sommets × 1/8 + 6 faces × 1/2 = 4 motifs.' },
-      { id: 5, group: 'ch1-2', chapter: 'Chap. II • Métaux', prompt: 'Quelle est la compacité d’un empilement compact (CFC ou HC) ?', options: ['0,52', '0,68', '0,74', '0,90'], correctIndex: 2, explanation: 'Compacité maximale des sphères dures : ≈ 0,74 (CC : 0,68).' },
-      { id: 6, group: 'ch1-2', chapter: 'Chap. II • Covalents', prompt: 'Quelle proposition distingue correctement diamant et graphite ?', options: ['Diamant sp² conducteur, graphite sp³ isolant', 'Diamant sp³ isolant 3D, graphite sp² conducteur en feuillets', 'Les deux sont sp³', 'Le graphite est purement ionique'], correctIndex: 1, explanation: 'Diamant = sp³ 3D isolant ; Graphite = sp² feuillets conducteur dans le plan.' },
-      { id: 7, group: 'ch3', chapter: 'Chap. III • Défauts 0D', prompt: 'Qu’est-ce qu’un défaut de Schottky dans un cristal ionique ?', options: ['Un ion en site interstitiel laissant une lacune', 'Une paire lacune cationique + lacune anionique', 'Une dislocation coin', 'Un joint de grain'], correctIndex: 1, explanation: 'Schottky = paire de lacunes (cation + anion) ; Frenkel = ion déplacé en interstitiel.' },
-      { id: 8, group: 'ch3', chapter: 'Chap. III • Défauts 0D', prompt: 'Qu’est-ce qu’un défaut de Frenkel dans un cristal ionique ?', options: ['Un ion déplacé en site interstitiel laissant une lacune', 'Deux lacunes voisines de signes opposés', 'Une mâcle', 'Un précipité'], correctIndex: 0, explanation: 'Le défaut de Frenkel déplace un ion de son site normal vers un site interstitiel.' },
-      { id: 9, group: 'ch3', chapter: 'Chap. III • Défauts 1D', prompt: 'Pour une dislocation coin, le vecteur de Bürgers b est :', options: ['Parallèle à la ligne ξ', 'Perpendiculaire à la ligne ξ', 'Nul', 'Toujours à 30°'], correctIndex: 1, explanation: 'Dislocation coin : b ⊥ ξ (dislocation vis : b ∥ ξ).' },
-      { id: 10, group: 'ch3', chapter: 'Chap. III • Défauts 1D', prompt: 'Pour une dislocation vis, le vecteur de Bürgers b est :', options: ['Perpendiculaire à ξ', 'Parallèle à ξ', 'Nul', 'Perpendiculaire au cristal entier'], correctIndex: 1, explanation: 'Dans une dislocation vis, le cisaillement hélicoïdal donne b ∥ ξ.' },
-      { id: 11, group: 'ch3', chapter: 'Chap. III • Défauts 2D', prompt: 'Quel est le rôle principal des joints de grains sur la limite d’élasticité ?', options: ['Ils suppriment la plasticité', 'Ils bloquent les dislocations (durcissement Hall-Petch)', 'Ils abaissent toujours Re', 'Aucun effet'], correctIndex: 1, explanation: 'Plus les grains sont fins, plus les joints de grains freinent les dislocations.' },
-      { id: 12, group: 'ch3', chapter: 'Chap. III • Polymères', prompt: 'Un polymère semi-cristallin possède :', options: ['Uniquement Tf', 'Uniquement Tg', 'À la fois Tg et Tf', 'Aucune transition'], correctIndex: 2, explanation: 'Phase amorphe → Tg ; phase cristalline → Tf.' },
-      { id: 13, group: 'ch3', chapter: 'Chap. III • Polymères', prompt: 'Quel facteur ABAISSE la température de transition vitreuse Tg ?', options: ['Ajout d’un plastifiant', 'Réticulation forte', 'Cycles aromatiques rigides', 'Liaisons hydrogène'], correctIndex: 0, explanation: 'Un plastifiant augmente le volume libre et la mobilité des chaînes.' },
-      { id: 14, group: 'ch4', chapter: 'Chap. IV • Électricité', prompt: 'Quand T augmente, la conductivité électrique σ :', options: ['Diminue (métal) et augmente (semi-conducteur)', 'Augmente (métal) et diminue (SC)', 'Augmente dans les deux', 'Diminue dans les deux'], correctIndex: 0, explanation: 'Métal : phonons ↑ → σ ↓. Semi-conducteur : porteurs ↑ → σ ↑.' },
-      { id: 15, group: 'ch4', chapter: 'Chap. IV • Semi-conducteurs', prompt: 'Le dopage du Si (groupe 14) par du phosphore (groupe 15) donne un dopage :', options: ['Type p', 'Type n', 'Intrinsèque', 'Isolant'], correctIndex: 1, explanation: 'P est donneur d’électrons (dopage n).' },
-      { id: 16, group: 'ch5', chapter: 'Chap. V • Élasticité', prompt: 'L’élasticité d’un élastomère au-dessus de Tg est principalement :', options: ['Enthalpique', 'Entropique', 'Ionique', 'Électrique'], correctIndex: 1, explanation: 'Dépliement des chaînes macromoléculaires (ν ≈ 0,5).' },
-      { id: 17, group: 'ch5', chapter: 'Chap. V • Plasticité', prompt: 'Le facteur de Schmid cos(φ)cos(λ) est maximal pour :', options: ['φ=0°, λ=0°', 'φ=90°, λ=0°', 'φ=45°, λ=45°', 'φ=60°, λ=30°'], correctIndex: 2, explanation: 'cos(45°)² = 0,5 (valeur maximale).' },
-      { id: 18, group: 'ch5', chapter: 'Chap. V • Ashby', prompt: 'Sur log(E) vs log(ρ), quelle pente correspond à une poutre légère rigide (E¹/²/ρ) ?', options: ['1/2', '1', '2', '3'], correctIndex: 2, explanation: 'log(E) = 2·log(ρ) + 2·log(M) → pente 2.' },
-      { id: 19, group: 'procedes', chapter: 'Procédés • Composites', prompt: 'Quel procédé injecte une résine liquide à travers un renfort sec en moule fermé ?', options: ['Extrusion', 'RTM', 'Thermoformage', 'Frittage'], correctIndex: 1, explanation: 'RTM = Resin Transfer Molding.' },
-      { id: 20, group: 'procedes', chapter: 'Procédés • Ciment', prompt: 'Quel est le rôle du gypse ajouté au clinker ?', options: ['Rendre transparent', 'Réguler la prise', 'Augmenter la conductivité', 'Remplacer l’eau'], correctIndex: 1, explanation: 'Le gypse évite une prise éclair des aluminates.' },
-      { id: 21, group: 'ch1-2', chapter: 'Chap. I • Bases', prompt: 'Qu’est-ce qui caractérise un solide amorphe (comme un verre) ?', options: ['Absence totale d’ordre à toute échelle', 'Ordre périodique à longue distance', 'Absence d’ordre à longue distance mais présence d’un ordre local', 'Uniquement des liaisons métalliques'], correctIndex: 2, explanation: 'Un verre n’a pas d’ordre périodique à longue distance, mais conserve un ordre local (ex. tétraèdres SiO₄).' },
-      { id: 22, group: 'ch1-2', chapter: 'Chap. I • Liaisons', prompt: 'Dans un polymère thermoplastique, quelles liaisons sont les plus faibles ?', options: ['Les liaisons covalentes le long de la chaîne', 'Les interactions interchaînes (van der Waals / liaisons H)', 'Les liaisons dans le noyau des atomes', 'Toutes les liaisons ont la même énergie'], correctIndex: 1, explanation: 'Les liaisons interchaînes sont faibles (quelques kJ/mol) comparées aux liaisons covalentes du squelette.' },
-      { id: 23, group: 'ch3', chapter: 'Chap. III • Polymères', prompt: 'Un polymère purement amorphe présente :', options: ['Une température de transition vitreuse Tg mais pas de fusion Tf', 'Une fusion Tf mais pas de Tg', 'Toujours Tg et Tf', 'Ni Tg ni Tf'], correctIndex: 0, explanation: 'Sans phase cristalline, il n’y a pas de fusion cristalline Tf, mais une transition vitreuse Tg.' },
-      { id: 24, group: 'ch3', chapter: 'Chap. III • Aciers', prompt: 'Quelle phase de l’acier correspond à une solution solide d’insertion de carbone dans le fer CC (Fe-α) à faible solubilité ?', options: ['L’austénite', 'La ferrite', 'La cémentite', 'Le graphite'], correctIndex: 1, explanation: 'La ferrite (Fe-α) a une structure cubique centrée et une très faible solubilité du carbone.' },
-      { id: 25, group: 'ch4', chapter: 'Chap. IV • Conducteurs', prompt: 'Selon la règle de Matthiessen, l’ajout d’impuretés ou de défauts dans un métal :', options: ['Diminue la résistivité à toutes températures', 'Augmente la résistivité résiduelle', 'Annule la résistivité thermique', 'Transforme le métal en semi-conducteur'], correctIndex: 1, explanation: 'ρ = ρ_thermique + ρ_défauts/impuretés : les défauts diffusent les électrons et augmentent ρ.' },
-      { id: 26, group: 'ch4', chapter: 'Chap. IV • Diélectriques', prompt: 'Quel mécanisme de polarisation subsiste généralement aux très hautes fréquences (jusqu’au domaine optique) ?', options: ['Polarisation interfaciale', 'Polarisation d’orientation des dipôles', 'Polarisation électronique', 'Conduction ionique'], correctIndex: 2, explanation: 'Le nuage électronique est léger et peut suivre des champs de très haute fréquence contrairement aux dipôles/ions.' },
-      { id: 27, group: 'ch5', chapter: 'Chap. V • Viscoélasticité', prompt: 'Le fluage correspond à :', options: ['Une diminution de contrainte à déformation constante', 'Une augmentation de déformation dans le temps à contrainte constante', 'Une rupture fragile instantanée', 'Une transformation de phase martensitique'], correctIndex: 1, explanation: 'Fluage : σ constante et ε(t) croît au cours du temps ; relaxation : ε constante et σ(t) décroît.' },
-      { id: 28, group: 'ch5', chapter: 'Chap. V • Durcissement', prompt: 'Lequel de ces mécanismes n’est PAS un mécanisme de durcissement augmentant la limite d’élasticité d’un cristal ?', options: ['L’écrouissage', 'L’affinement de la taille des grains', 'La mise en solution solide', 'L’augmentation de la taille des grains sans autre changement'], correctIndex: 3, explanation: 'Grossir les grains diminue la densité de joints de grains (loi de Hall-Petch) et tend à abaisser la limite d’élasticité.' },
-      { id: 29, group: 'ch5', chapter: 'Chap. V • Rupture', prompt: 'Le phénomène de crazing s’observe typiquement dans :', options: ['Les métaux cubiques centrés à haute température', 'Certains polymères vitreux sous traction', 'Les verres de silice pure à 0 K', 'Les alliages à mémoire de forme'], correctIndex: 1, explanation: 'Le crazing correspond à l’apparition de micro-zones fibrillées dans certains polymères vitreux soumis à une traction.' },
-      { id: 30, group: 'procedes', chapter: 'Procédés • Métallurgie', prompt: 'Quel traitement thermique suit souvent la trempe d’un acier pour restaurer de la ténacité ?', options: ['Le revenu', 'La fusion complète', 'Le laminage à froid', 'La nitruration gazeuse uniquement'], correctIndex: 0, explanation: 'La trempe forme une martensite dure mais fragile ; le revenu réduit cette fragilité tout en conservant une bonne résistance.' },
-      { id: 31, group: 'procedes', chapter: 'Procédés • Céramiques &amp; Poudres', prompt: 'Lors du frittage d’une poudre céramique ou métallique, la consolidation se produit :', options: ['À une température inférieure à la température de fusion, par diffusion atomique', 'Uniquement après fusion complète du matériau dans un moule', 'Par écrouissage à température ambiante sans chauffage', 'Uniquement par polymérisation sous UV'], correctIndex: 0, explanation: 'Le frittage consolide des poudres sous la température de fusion grâce à la diffusion atomique (coalescence des grains et réduction de la porosité).' },
-      { id: 32, group: 'procedes', chapter: 'Procédés • Fonderie &amp; Mise en forme', prompt: 'Quel défaut typique peut apparaître lors du refroidissement et de la solidification d’une pièce moulée (fonderie) ?', options: ['Une retassure (cavité liée au retrait de solidification)', 'Un dopage de type p par atomes de bore', 'Une élasticité entropique au-dessus de Tg', 'Une polarisation électronique'], correctIndex: 0, explanation: 'Le retrait volumique lors du passage liquide → solide peut créer des retassures ou cavités si l’alimentation en métal liquide est insuffisante.' },
-      { id: 33, group: 'procedes', chapter: 'Procédés • Traitements thermiques', prompt: 'Dans un acier au carbone, un refroidissement rapide (trempe) depuis le domaine austénitique favorise la formation de :', options: ['Martensite, phase très dure mais fragile', 'Ferrite pure à gros grains très molle', 'Un polymère thermoplastique amorphe', 'Un verre de silice pure'], correctIndex: 0, explanation: 'La trempe empêche la diffusion normale du carbone et forme la martensite (dure et fragile), d’où l’intérêt d’un revenu ensuite.' },
-      { id: 34, group: 'ch4', chapter: 'Chap. IV • Bandes &amp; Semi-conducteurs', prompt: 'Dans un semi-conducteur intrinsèque à l’équilibre thermique, où se situe approximativement le niveau de Fermi EF ?', options: ['Au milieu de la bande interdite (gap Eg)', 'Très au-dessus de la bande de conduction', 'En dessous de la bande de valence', 'Toujours égal à 0 eV quel que soit le matériau'], correctIndex: 0, explanation: 'Dans un semi-conducteur intrinsèque, le niveau de Fermi se situe sensiblement au milieu du gap énergétique entre bande de valence et bande de conduction.' },
-      { id: 35, group: 'ch4', chapter: 'Chap. IV • Dopage', prompt: 'Si l’on dope du silicium (groupe 14) avec un élément du groupe 13 (comme le bore), on crée :', options: ['Un semi-conducteur de type p avec des trous majoritaires', 'Un semi-conducteur de type n avec des électrons majoritaires', 'Un métal pur à bande de conduction pleine', 'Une suppression totale de la conductivité'], correctIndex: 0, explanation: 'Un atome accepteur du groupe 13 (3 électrons de valence) crée des niveaux accepteurs proches de la bande de valence et favorise les trous (dopage p).' }
-    ];
+/* =====================================================================
+   BANQUE DE 40 QUESTIONS QCM — MATÉRIAUX POUR L'INGÉNIEUR
+   ===================================================================== */
+const questions = [
+  // ==================== 1. GRANDS CLASSIQUES (14) ====================
+  {
+    id: 1,
+    group: 'classiques',
+    chapter: 'Grand classique • Solides parfaits (2019, 2023-24, 2024-25)',
+    prompt: 'Quelle hybridation présentent les atomes de carbone dans le diamant (réseau tétraédrique) et dans le graphène ?',
+    options: [
+      'sp³ dans le diamant ; sp² dans le graphène',
+      'sp² dans le diamant ; sp³ dans le graphène',
+      'sp dans les deux cas',
+      'sp³d² dans le diamant ; sp dans le graphène'
+    ],
+    correctIndex: 0,
+    explanation: 'Le diamant possède une géométrie tétraédrique liée à l’hybridation sp³, tandis que le graphène (feuillets plans en nid d’abeille) correspond à l’hybridation sp².'
+  },
+  {
+    id: 2,
+    group: 'classiques',
+    chapter: 'Grand classique • Solides parfaits (2015, 2021-22)',
+    prompt: 'Dans la molécule d’éthylène (C₂H₄), l’hybridation sp² des carbones permet la formation entre les deux atomes de carbone d’au moins :',
+    options: [
+      'Une liaison π correspondant à un recouvrement latéral des orbitales',
+      'Une liaison π correspondant à un recouvrement axial des orbitales',
+      'Une liaison ionique par transfert d’électron',
+      'Aucune liaison entre les deux carbones'
+    ],
+    correctIndex: 0,
+    explanation: 'La liaison π résulte d’un recouvrement latéral d’orbitales (notamment p), tandis qu’une liaison σ correspond à un recouvrement axial.'
+  },
+  {
+    id: 3,
+    group: 'classiques',
+    chapter: 'Grand classique • Classification périodique (2020-21, 2024-25)',
+    prompt: 'Dans la classification périodique, quelle est la particularité des éléments d’une même colonne ?',
+    options: [
+      'Ils ont la même configuration électronique de valence (à n près)',
+      'Ils ont tous le même nombre total d’électrons',
+      'Ils ont tous le même nombre de couches électroniques',
+      'Ils ont tous la même électronégativité'
+    ],
+    correctIndex: 0,
+    explanation: 'Les éléments d’une même colonne ont la même configuration électronique externe (de valence), ce qui leur confère des propriétés chimiques analogues.'
+  },
+  {
+    id: 4,
+    group: 'classiques',
+    chapter: 'Grand classique • Liaisons & Polymères (2016, 2019, 2020-21, 2021-22)',
+    prompt: 'Quelles liaisons assurent principalement la cohésion entre chaînes dans un polymère thermoplastique comme le polyéthylène ?',
+    options: [
+      'Des liaisons faibles (van der Waals, liaisons hydrogène)',
+      'Des liaisons ioniques tridimensionnelles',
+      'Des liaisons métalliques à gaz d’électrons',
+      'Uniquement des liaisons covalentes entre toutes les chaînes'
+    ],
+    correctIndex: 0,
+    explanation: 'À l’intérieur des chaînes dominent les liaisons covalentes, mais la cohésion interchaînes d’un thermoplastique repose sur des liaisons faibles (van der Waals / hydrogène).'
+  },
+  {
+    id: 5,
+    group: 'classiques',
+    chapter: 'Grand classique • Défauts 1D (2021-22, 2022-23)',
+    prompt: 'Pour une dislocation coin, comment est orienté le vecteur de Bürgers par rapport à la ligne de dislocation ?',
+    options: [
+      'Perpendiculaire à la ligne de dislocation',
+      'Parallèle à la ligne de dislocation',
+      'Toujours nul',
+      'Oblique à 45° systématiquement'
+    ],
+    correctIndex: 0,
+    explanation: 'Dans une dislocation coin, le vecteur de Bürgers est perpendiculaire à la ligne de dislocation (il est parallèle dans le cas d’une dislocation vis).'
+  },
+  {
+    id: 6,
+    group: 'classiques',
+    chapter: 'Grand classique • Déformation plastique & Écrouissage (2016, 2017, 2021-22, 2024-25)',
+    prompt: 'Lorsqu’on déforme plastiquement un métal ou un alliage ductile (par exemple par laminage), que font les dislocations ?',
+    options: [
+      'Elles se déplacent et se multiplient, ce qui provoque l’écrouissage',
+      'Elles disparaissent totalement du cristal',
+      'Elles restent immobiles jusqu’à la rupture',
+      'Elles se transforment en liaisons ioniques'
+    ],
+    correctIndex: 0,
+    explanation: 'La déformation plastique repose sur le mouvement des dislocations ; leur multiplication et leurs interactions gênent le glissement ultérieur (écrouissage / durcissement).'
+  },
+  {
+    id: 7,
+    group: 'classiques',
+    chapter: 'Grand classique • Polymères & Tg (2021-22, 2022-23, 2024-25)',
+    prompt: 'À température ambiante (~20 °C), quel comportement mécanique présentent le polystyrène PS (Tg ≈ 100 °C) et le polypropylène PP (Tg ≈ −10 °C) ?',
+    options: [
+      'PS plutôt fragile et PP ductile',
+      'PS ductile et PP fragile',
+      'Tous deux fragiles à température ambiante',
+      'Tous deux élastomères réticulés'
+    ],
+    correctIndex: 0,
+    explanation: 'À ~20 °C, le PS est sous sa Tg (100 °C) et se comporte de façon vitreuse/fragile, alors que le PP est au-dessus de sa Tg (−10 °C) avec un comportement ductile.'
+  },
+  {
+    id: 8,
+    group: 'classiques',
+    chapter: 'Grand classique • Polymères & Optique (2017, 2020-21)',
+    prompt: 'Qu’est-ce qui assure la transparence de certains polymères (ou du verre) ?',
+    options: [
+      'Leur caractère amorphe (absence de cristallinité diffusant la lumière)',
+      'Leur structure cristalline à 100 %',
+      'Leur forte conductivité électrique',
+      'La présence de gros précipités métalliques'
+    ],
+    correctIndex: 0,
+    explanation: 'Les zones cristallines et interfaces d’indices différents diffusent la lumière ; une structure amorphe limite cette diffusion et favorise la transparence.'
+  },
+  {
+    id: 9,
+    group: 'classiques',
+    chapter: 'Grand classique • Électrique & Température (2015, 2020-21, 2023-24, 2024-25)',
+    prompt: 'Lorsque la température augmente, comment évolue la conductivité électrique d’un semi-conducteur (silicium ou germanium) ?',
+    options: [
+      'Elle augmente (création accrue de porteurs de charge)',
+      'Elle diminue comme dans un métal pur',
+      'Elle reste rigoureusement constante',
+      'Elle devient nulle'
+    ],
+    correctIndex: 0,
+    explanation: 'Dans un semi-conducteur, l’élévation de température augmente la génération thermique de paires électron-trou, ce qui accroît la conductivité.'
+  },
+  {
+    id: 10,
+    group: 'classiques',
+    chapter: 'Grand classique • Dopage (2015, 2017, 2021-22, 2022-23)',
+    prompt: 'Si l’on dope du silicium ou du germanium (groupe 14) avec du bore (groupe 13), quel type de dopage obtient-on ?',
+    options: [
+      'Un dopage de type p (trous majoritaires)',
+      'Un dopage de type n (électrons majoritaires)',
+      'Un métal pur à gaz d’électrons',
+      'Un semi-conducteur intrinsèque inchangé'
+    ],
+    correctIndex: 0,
+    explanation: 'Le bore appartient au groupe 13 (3 électrons de valence) : il crée un niveau accepteur et un dopage de type p où les trous sont majoritaires.'
+  },
+  {
+    id: 11,
+    group: 'classiques',
+    chapter: 'Grand classique • Mécanique & Traction (2015, 2017, 2019, 2021-22)',
+    prompt: 'Quelle grandeur caractérise la rigidité élastique d’un matériau, et quel comportement en traction présente une céramique technique ?',
+    options: [
+      'Le module d’Young E ; et un comportement élastique rigide à rupture fragile',
+      'La limite élastique σe ; et un très grand allongement plastique',
+      'La ténacité KIC ; et un comportement caoutchouteux',
+      'La densité ρ ; et un grand palier d’écoulement plastique'
+    ],
+    correctIndex: 0,
+    explanation: 'La rigidité est mesurée par le module d’Young E ; une céramique technique est rigide et fragile avec une déformation plastique très faible avant rupture.'
+  },
+  {
+    id: 12,
+    group: 'classiques',
+    chapter: 'Grand classique • Ténacité & Rupture (2016, 2019, 2023-24, 2024-25)',
+    prompt: 'Deux céramiques C1 (KIC = 0,9 MPa·m¹/²) et C2 (KIC = 2,3 MPa·m¹/²) présentent des défauts de taille identique. Que se passe-t-il en traction ?',
+    options: [
+      'La rupture se produit pour une contrainte plus faible dans le cas de C1',
+      'La rupture se produit pour une contrainte plus faible dans le cas de C2',
+      'Elles rompent pour exactement la même contrainte',
+      'On ne peut rien conclure sans connaître la masse volumique'
+    ],
+    correctIndex: 0,
+    explanation: 'À défaut de taille égale, une ténacité KIC plus faible (C1 < C2) implique une plus faible résistance à la propagation brutale de fissure, donc une contrainte à rupture plus basse.'
+  },
+  {
+    id: 13,
+    group: 'classiques',
+    chapter: 'Grand classique • Ashby (2016, 2018, 2020-21, 2024-25)',
+    prompt: 'Sur un diagramme d’Ashby en échelle log-log représentant E en fonction de ρ, quelle est la pente de la droite iso-performance pour l’indice IP = E¹/³ / ρ ?',
+    options: [
+      '3',
+      '1/3',
+      '1',
+      '2'
+    ],
+    correctIndex: 0,
+    explanation: 'De IP = E¹/³ / ρ, on déduit log(E) = 3·log(ρ) + 3·log(IP) : la pente sur le graphe log(E) vs log(ρ) vaut 3.'
+  },
+  {
+    id: 14,
+    group: 'classiques',
+    chapter: 'Grand classique • Procédés (2017, 2020-21, 2021-22, 2022-23)',
+    prompt: 'En quoi consiste l’opération de frittage d’une poudre céramique ou métallique ?',
+    options: [
+      'Souder les grains d’une poudre sous l’effet de la chaleur sans dépasser la fusion',
+      'Fondre complètement la poudre dans un moule',
+      'Broyer le matériau sous forme de pâte aqueuse',
+      'Refroidir un verre liquide pour le rendre amorphe'
+    ],
+    correctIndex: 0,
+    explanation: 'Le frittage consolide les grains d’une poudre par diffusion à l’état solide (en dessous de la température de fusion) en réduisant la porosité.'
+  },
 
-    const userAnswers = {};
-    let activeFilter = 'all';
-    const qcmContainer = document.getElementById('qcmContainer');
-    const qcmScoreEl = document.getElementById('qcmScore');
+  // ==================== 2. CAS PARTICULIERS & PIÈGES (13) ====================
+  {
+    id: 15,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Dopage & Gap (2015, 2018)',
+    prompt: 'Parmi les affirmations suivantes concernant le dopage du silicium, laquelle est FAUSSE ?',
+    options: [
+      'Le dopage modifie son gap intrinsèque Eg',
+      'Le dopage permet de modifier sa conductivité électrique',
+      'Le dopage déplace le niveau de Fermi',
+      'Le dopage modifie la concentration en porteurs de charge'
+    ],
+    correctIndex: 0,
+    explanation: 'Piège classique : le dopage crée des niveaux dans la bande interdite et modifie le niveau de Fermi, mais ne modifie pas le gap intrinsèque Eg du matériau.'
+  },
+  {
+    id: 16,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Conductivité des métaux (2022-23, 2023-24)',
+    prompt: 'La conductivité électrique du cuivre (60×10⁶ S·m⁻¹ à 25 °C) lorsqu’on le chauffe à 200 °C :',
+    options: [
+      'Diminue (ex. ≈ 30×10⁶ S·m⁻¹)',
+      'Augmente fortement (ex. 120×10⁶ S·m⁻¹)',
+      'Reste rigoureusement égale à 60×10⁶ S·m⁻¹',
+      'Devient nulle'
+    ],
+    correctIndex: 0,
+    explanation: 'Dans un métal, l’agitation thermique accroît la diffusion des électrons par les vibrations du réseau (phonons), ce qui diminue la conductivité quand T augmente.'
+  },
+  {
+    id: 17,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Défauts cristallins (2020-21)',
+    prompt: 'Parmi les éléments suivants, lequel NE correspond PAS à un défaut cristallin ?',
+    options: [
+      'Un phonon',
+      'Une lacune',
+      'Un atome en substitution',
+      'Un plan de mâcle'
+    ],
+    correctIndex: 0,
+    explanation: 'Un phonon est un quantum de vibration thermique du réseau cristallin, et non un défaut structural (ponctuel, linéaire ou surfacique).'
+  },
+  {
+    id: 18,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Joints de grains (2015)',
+    prompt: 'Dans quel phénomène touchant les métaux les joints de grains ne sont-ils PAS directement impliqués ?',
+    options: [
+      'Leur élasticité (module d’Young)',
+      'Leur durcissement (taille de grains)',
+      'Leur rupture intergranulaire',
+      'Leur conductivité / diffusion aux joints'
+    ],
+    correctIndex: 0,
+    explanation: 'Le module d’Young dépend principalement de la rigidité des liaisons interatomiques et reste peu sensible à la taille de grains, contrairement au durcissement ou à la rupture.'
+  },
+  {
+    id: 19,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Liaison métallique (2019)',
+    prompt: 'Sélectionnez la réponse FAUSSE : la liaison métallique est :',
+    options: [
+      'Dirigée dans l’espace',
+      'Non dirigée',
+      'Isotrope',
+      'Résultant de l’interaction entre un réseau de cations et un gaz d’électrons'
+    ],
+    correctIndex: 0,
+    explanation: 'Contrairement à la liaison covalente (fortement directionnelle), la liaison métallique est non dirigée.'
+  },
+  {
+    id: 20,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Thermoplastiques (2018)',
+    prompt: 'Quelle affirmation est FAUSSE concernant les polymères thermoplastiques ?',
+    options: [
+      'Ils sont réticulés par un réseau tridimensionnel irréversible de liaisons covalentes',
+      'Ils possèdent une transition vitreuse Tg',
+      'Ils peuvent être semi-cristallins ou amorphes',
+      'Ils peuvent être mis en forme par injection à chaud'
+    ],
+    correctIndex: 0,
+    explanation: 'Les thermoplastiques ne sont pas réticulés (contrairement aux thermodurcissables), ce qui permet leur ramollissement et leur mise en forme à chaud.'
+  },
+  {
+    id: 21,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Clinker & Ciment (2019, 2021-22, 2022-23)',
+    prompt: 'Concernant le clinker, quelle affirmation est FAUSSE ?',
+    options: [
+      'Toutes les phases constituant le clinker ont les mêmes cinétiques d’hydratation',
+      'Il est élaboré vers 1400 °C à partir d’un mélange de calcaire et d’argile',
+      'C’est un liant hydraulique',
+      'Il contient des phases silicates et aluminates'
+    ],
+    correctIndex: 0,
+    explanation: 'Les phases du clinker n’ont pas la même vitesse d’hydratation : les aluminates réagissent très rapidement, d’où l’ajout de gypse pour réguler la prise.'
+  },
+  {
+    id: 22,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Procédé RTM (2020-21, 2022-23)',
+    prompt: 'Quelle affirmation est FAUSSE concernant le procédé RTM (Resin Transfer Molding) ?',
+    options: [
+      'La résine et les fibres sont introduites simultanément en vrac sans moule fermé',
+      'Il est adapté aux petites et moyennes séries',
+      'La résine époxy est fréquemment utilisée',
+      'C’est un procédé dédié aux matrices thermodurcissables'
+    ],
+    correctIndex: 0,
+    explanation: 'En RTM, on place d’abord le renfort fibreux dans un moule fermé avant d’y injecter la résine thermodurcissable (avec durcisseur/catalyseur).'
+  },
+  {
+    id: 23,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Écrouissage & Ténacité (2016)',
+    prompt: 'Après écrouissage (par exemple par laminage à froid), quelle affirmation est FAUSSE ?',
+    options: [
+      'La multiplication des dislocations a rendu l’alliage plus tenace et plus ductile',
+      'La dureté du métal a augmenté',
+      'La limite d’élasticité apparente a augmenté',
+      'Le mouvement ultérieur des dislocations est gêné'
+    ],
+    correctIndex: 0,
+    explanation: 'L’écrouissage augmente la dureté et la limite d’élasticité, mais réduit la ductilité (et souvent la ténacité) car les dislocations se bloquent mutuellement.'
+  },
+  {
+    id: 24,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Fluor & Liaisons (2017)',
+    prompt: 'Concernant l’atome de fluor (Z = 9), quelle affirmation est FAUSSE ?',
+    options: [
+      'Il forme uniquement des liaisons à très faible degré d’ionicité avec les métaux alcalins',
+      'Il est très électronégatif',
+      'Il appartient à la famille des halogènes',
+      'Il tend à former l’anion F⁻'
+    ],
+    correctIndex: 0,
+    explanation: 'Le fluor est l’élément le plus électronégatif : avec un élément très électropositif (comme un métal alcalin), il forme des liaisons à fort caractère ionique.'
+  },
+  {
+    id: 25,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Défauts de Frenkel & Schottky (2022-23)',
+    prompt: 'Quelle affirmation est FAUSSE concernant les défauts de Frenkel et Schottky dans un cristal ionique ?',
+    options: [
+      'Dans un défaut de Frenkel, une lacune anionique est toujours associée à un interstitiel cationique',
+      'Dans un défaut de Schottky, une lacune anionique est associée à une lacune cationique',
+      'Ils contribuent à conserver la neutralité électrique du cristal',
+      'Ce sont des défauts ponctuels'
+    ],
+    correctIndex: 0,
+    explanation: 'Un défaut de Frenkel correspond au passage d’un ion (souvent le cation, plus petit) de son site normal vers un site interstitiel, laissant une lacune de même signe.'
+  },
+  {
+    id: 26,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Diélectriques sous fort champ (2017)',
+    prompt: 'Que se passe-t-il si l’on applique un champ électrique extrêmement intense à un matériau diélectrique ?',
+    options: [
+      'Il se produit un claquage / rupture diélectrique',
+      'Il ne se passe strictement rien quelle que soit la tension',
+      'Il devient un supraconducteur',
+      'Sa masse volumique double'
+    ],
+    correctIndex: 0,
+    explanation: 'Au-delà de sa rigidité diélectrique, un champ électrique trop fort provoque le claquage (dégradation/rupture) du matériau isolant.'
+  },
+  {
+    id: 27,
+    group: 'pieges',
+    chapter: 'Piège d’annale • Conductivité thermique des métaux (2015)',
+    prompt: 'La diminution de la conductivité thermique d’un métal pur lorsque la température augmente est due principalement à :',
+    options: [
+      'La diminution du libre parcours moyen des électrons (diffusion thermique)',
+      'La fusion complète du métal',
+      'L’augmentation infinie de la taille des grains',
+      'La disparition des électrons libres'
+    ],
+    correctIndex: 0,
+    explanation: 'Dans les métaux, les électrons assurent l’essentiel du transport thermique ; l’agitation thermique raccourcit leur libre parcours moyen et fait baisser la conductivité thermique.'
+  },
 
-    function computeScore() {
-      let score = 0;
-      questions.forEach((q) => {
-        const chosen = userAnswers[q.id];
-        if (chosen === undefined || chosen === 'skip') return;
-        score += chosen === q.correctIndex ? 2 : -1;
-      });
-      qcmScoreEl.textContent = `${score > 0 ? '+' : ''}${score} / ${questions.length * 2}`;
-    }
+  // ==================== 3. QUESTIONS POINTUES (13) ====================
+  {
+    id: 28,
+    group: 'pointus',
+    chapter: 'Question pointue • Composé ionique Sc₂O₃ (2015)',
+    prompt: 'Le scandium (1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹) et l’oxygène (1s² 2s² 2p⁴) forment un solide ionique. Quelle est sa formule chimique ?',
+    options: [
+      'Sc₂O₃',
+      'ScO₂',
+      'Sc₂O',
+      'ScO₄'
+    ],
+    correctIndex: 0,
+    explanation: 'Le scandium forme l’ion Sc³⁺ (3 électrons externes 4s² 3d¹) et l’oxygène l’ion O²⁻ : l’électroneutralité donne Sc₂O₃.'
+  },
+  {
+    id: 29,
+    group: 'pointus',
+    chapter: 'Question pointue • Configuration électronique du Fer / Cuivre (2018, 2021-22, 2024-25)',
+    prompt: 'Comment se forme l’ion Fe²⁺ à partir de l’atome de fer (Z = 26), et quelle est la configuration du cuivre (Z = 29) ?',
+    options: [
+      'Fe²⁺ perd d’abord les 2 électrons 4s ; le cuivre a la configuration 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰',
+      'Fe²⁺ perd les 2 électrons 3d ; le cuivre a la configuration 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁹',
+      'Fe²⁺ gagne 2 électrons sur la couche 4p',
+      'Le cuivre a 29 électrons sur la couche 3d'
+    ],
+    correctIndex: 0,
+    explanation: 'Lors de l’ionisation d’un métal de transition, les électrons de plus grand n (4s) partent en premier (Fe²⁺ : 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶) ; le cuivre présente la configuration particulière 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰.'
+  },
+  {
+    id: 30,
+    group: 'pointus',
+    chapter: 'Question pointue • Sites interstitiels (2023-24)',
+    prompt: 'Combien compte-t-on de sites interstitiels octaédriques par maille dans une structure cubique à faces centrées (CFC) et dans une structure cubique centrée (CC) ?',
+    options: [
+      '6 pour le CFC et 3 pour le CC',
+      '8 pour le CFC et 12 pour le CC',
+      '4 pour le CFC et 6 pour le CC',
+      '6 pour le CFC et 4 pour le CC'
+    ],
+    correctIndex: 2,
+    explanation: 'CFC : 1 site au centre + 12 milieux d’arêtes comptés au quart = 4. CC : 6 centres de faces comptés à la moitié + 12 milieux d’arêtes comptés au quart = 6.'
+  },
+  {
+    id: 31,
+    group: 'pointus',
+    chapter: 'Question pointue • Silicates & Tétraèdres (2015, 2021-22, 2023-24)',
+    prompt: 'Quelle est l’entité structurale de base des silicates et de la silice (SiO₂) ?',
+    options: [
+      'Le tétraèdre (SiO₄)⁴⁻ / organisation tétraédrique d’atomes Si et O',
+      'Une molécule isolée de SiO₂ à 2 atomes',
+      'Un réseau cubique centré d’atomes de silicium pur',
+      'Une chaîne de liaisons métalliques Si–Si'
+    ],
+    correctIndex: 0,
+    explanation: 'Les silicates et la silice reposent sur l’assemblage de tétraèdres (SiO₄) partageant des sommets (ponts Si–O–Si).'
+  },
+  {
+    id: 32,
+    group: 'pointus',
+    chapter: 'Question pointue • Électrolyte solide ZrO₂ / Y₂O₃ (2015, 2018)',
+    prompt: 'Dans un électrolyte solide de pile à combustible à base de zircone (ZrO₂) dopée à l’oxyde d’yttrium (Y₂O₃), quel est le rôle du dopage ?',
+    options: [
+      'Créer des lacunes anioniques (d’oxygène) assurant la conduction ionique',
+      'Injecter des électrons libres comme dans un métal',
+      'Former des précipités isolants bloquant les charges',
+      'Supprimer toute diffusion atomique'
+    ],
+    correctIndex: 0,
+    explanation: 'La substitution partielle de Zr⁴⁺ par Y³⁺ génère des lacunes d’oxygène pour conserver la neutralité électrique, permettant le transport des ions O²⁻.'
+  },
+  {
+    id: 33,
+    group: 'pointus',
+    chapter: 'Question pointue • Semi-conducteurs & LED (2016, 2022-23, 2023-24)',
+    prompt: 'Lequel de ces matériaux est un semi-conducteur utilisé notamment en optoélectronique (LED) ?',
+    options: [
+      'L’arséniure de gallium (GaAs)',
+      'Le cuivre pur',
+      'Le polyéthylène téréphtalate (PET)',
+      'L’argent'
+    ],
+    correctIndex: 0,
+    explanation: 'GaAs est un semi-conducteur composé (III-V) à gap direct largement utilisé pour les diodes électroluminescentes (LED) et composants optoélectroniques.'
+  },
+  {
+    id: 34,
+    group: 'pointus',
+    chapter: 'Question pointue • Fluage & Nafion® (2017, 2018, 2020-21)',
+    prompt: 'D’après les essais de fluage sur membrane Nafion® ou polymère soumis à contrainte constante au cours du temps, quel comportement est mis en évidence ?',
+    options: [
+      'Un comportement viscoélastique (déformation dépendant du temps, de T et de l’humidité)',
+      'Un comportement purement élastique indépendant du temps',
+      'Un comportement purement fragile sans déformation',
+      'Une absence totale de déformation sous charge'
+    ],
+    correctIndex: 0,
+    explanation: 'L’évolution progressive de la déformation au cours du temps sous contrainte maintenue (avec composante réversible différée et influence de la température/humidité) caractérise la viscoélasticité.'
+  },
+  {
+    id: 35,
+    group: 'pointus',
+    chapter: 'Question pointue • Indice & Pente ρ = f(E) (2019)',
+    prompt: 'Pour l’indice de performance IP = √E / ρ², quelle est la pente de la droite iso-performance dans un diagramme log-log où l’on trace ρ en fonction de E ?',
+    options: [
+      '1/4',
+      '2',
+      '4',
+      '1/2'
+    ],
+    correctIndex: 0,
+    explanation: 'De IP = E¹/² / ρ², on tire ρ² = E¹/² / IP, soit 2·log(ρ) = (1/2)·log(E) − log(IP), donc log(ρ) = (1/4)·log(E) − (1/2)·log(IP) : la pente est 1/4.'
+  },
+  {
+    id: 36,
+    group: 'pointus',
+    chapter: 'Question pointue • Indice & Pente E = f(ρ) (2021-22, 2022-23)',
+    prompt: 'Sur un diagramme log-log représentant E en fonction de ρ, quelle pente correspond à l’indice IP = ρ³ / √E ?',
+    options: [
+      '6',
+      '1/6',
+      '3/2',
+      '2/3'
+    ],
+    correctIndex: 0,
+    explanation: 'En isolant E : √E = ρ³ / IP ⇒ E = ρ⁶ / IP², soit log(E) = 6·log(ρ) − 2·log(IP). La pente sur le graphe log(E) vs log(ρ) est 6.'
+  },
+  {
+    id: 37,
+    group: 'pointus',
+    chapter: 'Question pointue • Poutre / Tube & Indice (2019, 2022-23)',
+    prompt: 'Pour un tube cylindrique creux soumis à un moment de flexion maximal M = π·e·r²·Re (avec r ≫ e, rayon r fixé et épaisseur e variable) que l’on cherche à alléger à moment donné, quel indice de performance est à maximiser ?',
+    options: [
+      'Re / ρ',
+      'ρ / Re',
+      'Re¹/² / ρ',
+      'E / ρ³'
+    ],
+    correctIndex: 0,
+    explanation: 'La masse linéique m/l ≈ 2π·r·e·ρ et le moment maximal M ≈ π·r²·e·Re donnent e = M / (π·r²·Re), d’où m/l = (2·M / r) · (ρ / Re) : minimiser m/l revient à maximiser Re / ρ.'
+  },
+  {
+    id: 38,
+    group: 'pointus',
+    chapter: 'Question pointue • Bouchon encliquetable & Fissure (2017, 2018)',
+    prompt: 'Pour une charnière de bouchon déformée élastiquement et pouvant contenir une petite fissure non détectable, quel indice de performance est lié à la capacité à supporter la déformation sans rupture fragile ?',
+    options: [
+      'KC / E (ou σf / E selon le critère d’allongement élastique)',
+      'E × ρ',
+      '1 / KIC',
+      'ρ × E²'
+    ],
+    correctIndex: 0,
+    explanation: 'En présence d’une fissure critique sous déformation imposée dans le domaine élastique, maximiser KC / E permet d’accepter une déformation élastique plus élevée avant rupture.'
+  },
+  {
+    id: 39,
+    group: 'pointus',
+    chapter: 'Question pointue • Haut-fourneau & Extraction (2024-25)',
+    prompt: 'Le haut-fourneau utilisé pour extraire des alliages ferreux (aciers et fontes) à partir de minerais de fer appartient à quelle famille de procédés ?',
+    options: [
+      'La pyrométallurgie',
+      'L’hydrométallurgie',
+      'L’électrométallurgie',
+      'La fonderie par moulage sous pression'
+    ],
+    correctIndex: 0,
+    explanation: 'Le haut-fourneau opère à haute température par réduction des oxydes de fer : c’est un procédé de pyrométallurgie.'
+  },
+  {
+    id: 40,
+    group: 'pointus',
+    chapter: 'Question pointue • Compromis thermique paroi de four (2016, 2018)',
+    prompt: 'Lors de la conception d’une paroi de four, quel compromis est mis en avant dans les annales ?',
+    options: [
+      'Trouver le compromis entre pertes thermiques vers l’extérieur et stockage de chaleur dans la paroi',
+      'Choisir uniquement un matériau à très haute conductivité électrique',
+      'Supprimer toute isolation thermique pour accélérer la fusion',
+      'Utiliser exclusivement un polymère thermoplastique'
+    ],
+    correctIndex: 0,
+    explanation: 'La conception thermique d’une paroi de four impose de concilier la limitation des pertes vers l’extérieur et l’inertie / stockage thermique de la paroi (notamment en régime variable).'
+  }
+];
 
-    // Mélange l’ordre des réponses (Fisher-Yates) en suivant la bonne
-    function shuffleOptions() {
-      questions.forEach((q) => {
-        const correct = q.options[q.correctIndex];
-        for (let i = q.options.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
-        }
-        q.correctIndex = q.options.indexOf(correct);
-      });
-    }
+/* =====================================================================
+   LOGIQUE D'AFFICHAGE, FILTRAGE ET SCORE DU QCM
+   ===================================================================== */
+(function initQcm() {
+  const container = document.getElementById('qcmContainer');
+  const scoreEl = document.getElementById('qcmScore');
+  const maxScoreEl = document.getElementById('qcmMaxScore');
+  const resetBtn = document.getElementById('resetQcmBtn');
+  const filtersBar = document.getElementById('qcmFilters');
 
-    function renderQcm() {
-      qcmContainer.innerHTML = '';
-      const visible = activeFilter === 'all' ? questions : questions.filter((q) => q.group === activeFilter);
-      visible.forEach((q) => {
-        const chosen = userAnswers[q.id];
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40';
-        const header = document.createElement('div');
-        header.className = 'flex flex-wrap items-center justify-between gap-2 mb-2';
-        header.innerHTML = `
-          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${q.chapter}</span>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono text-slate-500">Q${q.id}/${questions.length}</span>
-            <button type="button" data-skip="${q.id}" class="skip-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-              ${chosen === 'skip' ? 'Passée (0 pt)' : 'Passer (0 pt)'}
-            </button>
-          </div>
-        `;
-        const prompt = document.createElement('p');
-        prompt.className = 'font-bold text-slate-900 dark:text-white mb-3 text-sm sm:text-base';
-        prompt.textContent = q.prompt;
+  if (!container || !scoreEl || !maxScoreEl) return;
 
-        const optsGrid = document.createElement('div');
-        optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
-        q.options.forEach((opt, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          let cls = 'text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition ';
-          if (chosen === undefined) cls += 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400';
-          else if (chosen === 'skip') cls += idx === q.correctIndex ? 'border-emerald-400 bg-emerald-50/60 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200' : 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 text-slate-500';
-          else if (idx === q.correctIndex) cls += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
-          else if (idx === chosen) cls += 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
-          else cls += 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 text-slate-400';
-          btn.className = cls;
-          btn.textContent = opt;
-          btn.addEventListener('click', () => {
-            userAnswers[q.id] = idx;
-            computeScore();
-            renderQcm();
-          });
-          optsGrid.appendChild(btn);
-        });
+  const userAnswers = {}; // { [questionId]: optionIndex }
+  let activeFilter = 'all';
 
-        card.appendChild(header);
-        card.appendChild(prompt);
-        card.appendChild(optsGrid);
-        card.querySelector('.skip-btn').addEventListener('click', () => {
-          userAnswers[q.id] = 'skip';
-          computeScore();
-          renderQcm();
-        });
+  maxScoreEl.textContent = String(questions.length * 2);
 
-        if (chosen !== undefined) {
-          const isSkip = chosen === 'skip';
-          const isOk = chosen === q.correctIndex;
-          const fb = document.createElement('div');
-          fb.className = `mt-3 p-3.5 rounded-xl text-xs sm:text-sm ${
-            isSkip ? 'bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
-              : isOk ? 'bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100'
-                : 'bg-rose-100/70 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100'
-          }`;
-          fb.innerHTML = `<strong>${isSkip ? 'Passée (0 pt) :' : isOk ? 'Bonne réponse (+2 pts) :' : 'Mauvaise réponse (-1 pt) :'}</strong> ${q.explanation}`;
-          card.appendChild(fb);
-        }
-        qcmContainer.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll('.qcm-filter').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        document.querySelectorAll('.qcm-filter').forEach((b) => b.className = 'qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition');
-        btn.className = 'qcm-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition';
-        renderQcm();
-      });
+  // Mélange l’ordre des réponses (Fisher-Yates) en suivant la bonne
+  function shuffleOptions() {
+    questions.forEach((q) => {
+      const correct = q.options[q.correctIndex];
+      for (let i = q.options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+      }
+      q.correctIndex = q.options.indexOf(correct);
     });
+  }
 
-    document.getElementById('resetQcmBtn').addEventListener('click', () => {
+  function updateScore() {
+    let score = 0;
+    for (const q of questions) {
+      if (userAnswers[q.id] !== undefined) {
+        score += (userAnswers[q.id] === q.correctIndex) ? 2 : -1;
+      }
+    }
+    scoreEl.textContent = String(score);
+  }
+
+  function renderQuestions() {
+    const filtered = activeFilter === 'all'
+      ? questions
+      : questions.filter((q) => q.group === activeFilter);
+
+    container.innerHTML = '';
+
+    filtered.forEach((q) => {
+      const selected = userAnswers[q.id];
+      const answered = selected !== undefined;
+
+      const card = document.createElement('div');
+      card.className = 'rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50/60 dark:bg-slate-950/40';
+
+      const header = document.createElement('div');
+      header.className = 'flex flex-wrap items-center justify-between gap-2 mb-2';
+      header.innerHTML = `
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${q.chapter}</span>
+        <span class="text-xs font-mono text-slate-500">Q${q.id}/${questions.length}</span>
+      `;
+
+      const prompt = document.createElement('p');
+      prompt.className = 'font-bold text-slate-900 dark:text-white mb-3 text-sm sm:text-base';
+      prompt.textContent = q.prompt;
+
+      const optionsBox = document.createElement('div');
+      optionsBox.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let btnClass = 'text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition ';
+
+        if (!answered) {
+          btnClass += 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400';
+        } else if (idx === q.correctIndex) {
+          btnClass += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
+        } else if (idx === selected) {
+          btnClass += 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+        } else {
+          btnClass += 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 text-slate-400';
+        }
+
+        btn.className = btnClass;
+        btn.textContent = optText;
+        btn.addEventListener('click', () => {
+          userAnswers[q.id] = idx;
+          updateScore();
+          renderQuestions();
+        });
+        optionsBox.appendChild(btn);
+      });
+
+      card.appendChild(header);
+      card.appendChild(prompt);
+      card.appendChild(optionsBox);
+
+      if (answered) {
+        const isRight = selected === q.correctIndex;
+        const exp = document.createElement('div');
+        exp.className = `mt-3 p-3.5 rounded-xl text-xs sm:text-sm ${
+          isRight
+            ? 'bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100'
+            : 'bg-rose-100/70 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100'
+        }`;
+        exp.innerHTML = `<strong>${isRight ? 'Bonne réponse (+2 pts) :' : 'À revoir (-1 pt) :'}</strong> ${q.explanation}`;
+        card.appendChild(exp);
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  if (filtersBar) {
+    filtersBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.qcm-filter');
+      if (!btn) return;
+      activeFilter = btn.dataset.filter || 'all';
+
+      filtersBar.querySelectorAll('.qcm-filter').forEach((b) => {
+        const isActive = b.dataset.filter === activeFilter;
+        b.className = isActive
+          ? 'qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
+          : 'qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+      });
+
+      renderQuestions();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
       Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
       shuffleOptions();
-      computeScore();
-      renderQcm();
+      updateScore();
+      renderQuestions();
     });
+  }
 
-    shuffleOptions();
-    computeScore();
-    renderQcm();
+  shuffleOptions();
+  updateScore();
+  renderQuestions();
+})();
   </script>
 </body>
 </html>
