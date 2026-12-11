@@ -1521,6 +1521,16 @@
 
           <!-- Conteneur des questions -->
           <div id="qcmContainer" class="space-y-5"></div>
+
+          <!-- Tableau des vainqueurs -->
+          <div id="vainqueurs" class="rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/60 dark:bg-amber-950/20 p-4 sm:p-5 space-y-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">🏆 Tableau des vainqueurs</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Ceux qui ont répondu juste aux 52 questions de l’entraînement, classés par ordre d’arrivée.</p>
+            </div>
+            <div id="vInvite" class="hidden rounded-xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-slate-900 p-4 text-sm space-y-3"></div>
+            <ol id="vListe" class="space-y-1.5 text-sm"></ol>
+          </div>
         </div>
       </div>
     </section>
@@ -2286,7 +2296,8 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
       saveErrors();
       render();
     },
-    total: () => questions.length
+    total: () => questions.length,
+    parfait: () => questions.every((q) => training[q.id] === good(q))
   };
   function touch() { try { localStorage.setItem('matinge-maj', String(Date.now())); } catch (e) {} }
   function track(q, answer) {
@@ -2571,7 +2582,7 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
   var H = { apikey: KEY, 'Content-Type': 'application/json' };
   var $ = function (id) { return document.getElementById(id); };
   if (!$('compte')) return;
-  var pseudo = null, timer = null;
+  var pseudo = null, timer = null, gagne = false, refuse = false;
   try { pseudo = localStorage.getItem('matinge-pseudo'); } catch (e) {}
 
   function msg(t) { var m = $('compteMsg'); m.textContent = t || ''; m.classList.toggle('hidden', !t); }
@@ -2592,22 +2603,23 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
       : 'aucun';
   }
 
+  function donnees() { var d = window.matingeQcm.get(); d.v = gagne ? 1 : 0; return d; }
   function envoyer() {
     if (!pseudo) return;
     clearTimeout(timer); timer = null;
     etat('Sauvegarde…');
-    fetch(URL_ + '?on_conflict=pseudo', {
+    return fetch(URL_ + '?on_conflict=pseudo', {
       method: 'POST',
       keepalive: true,
       headers: Object.assign({ Prefer: 'resolution=merge-duplicates,return=minimal' }, H),
-      body: JSON.stringify({ pseudo: pseudo, data: window.matingeQcm.get(), updated_at: new Date().toISOString() })
+      body: JSON.stringify({ pseudo: pseudo, data: donnees(), updated_at: new Date().toISOString() })
     }).then(function (r) { if (!r.ok) throw new Error(r.status); etat('✓ Sauvegardé'); })
       .catch(function () { etat('⚠ Hors ligne : progression gardée sur cet appareil'); });
   }
 
   window.matingeCompte = {
     changed: function () {
-      afficher();
+      afficher(); verifierVictoire();
       if (!pseudo) return;
       clearTimeout(timer);
       timer = setTimeout(envoyer, 800);
@@ -2632,13 +2644,13 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
     msg(''); $('compteOk').disabled = true;
     // insertion simple : refusée (409) si le pseudo existe déjà
     fetch(URL_, { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H),
-                  body: JSON.stringify({ pseudo: nom, data: window.matingeQcm.get() }) })
+                  body: JSON.stringify({ pseudo: nom, data: donnees() }) })
       .then(function (r) {
         if (r.status === 409) { msg('Le pseudo « ' + nom + ' » est déjà pris. Choisis-en un autre, ou clique sur « J’ai déjà un pseudo » si c’est le tien.'); return; }
         if (!r.ok) { var e = new Error(r.status); e.code = r.status; throw e; }
         pseudo = nom;
         try { localStorage.setItem('matinge-pseudo', nom); } catch (e) {}
-        afficher(); etat('✓ Pseudo créé');
+        afficher(); etat('✓ Pseudo créé'); verifierVictoire();
       })
       .catch(function (e) { msg('Connexion impossible pour le moment' + (e && e.code ? ' (erreur ' + e.code + ')' : '') + '. Ta progression reste enregistrée sur cet appareil.'); })
       .then(function () { $('compteOk').disabled = false; });
@@ -2655,6 +2667,7 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
         pseudo = nom;
         try { localStorage.setItem('matinge-pseudo', nom); } catch (e) {}
         // si cet appareil a été modifié après la dernière sauvegarde en ligne, il reste prioritaire
+        var d0 = rows.length ? (rows[0].data || {}) : null;
         var localPlusRecent = auto && majLocale() > new Date(rows.length ? rows[0].updated_at : 0).getTime();
         if (rows.length && !localPlusRecent) {
           // pseudo existant : on récupère sa progression, en gardant les examens locaux en plus
@@ -2663,7 +2676,8 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
                   .sort(function (a, b) { return a.t - b.t; });
           window.matingeQcm.set({ e: d.e, m: d.m, x: x, a: d.a });
         }
-        afficher(); envoyer();
+        if (d0 && d0.v) gagne = true;
+        afficher(); envoyer(); verifierVictoire();
       })
       .catch(function (e) { msg('Connexion impossible pour le moment' + (e && e.code ? ' (erreur ' + e.code + ')' : '') + '. Ta progression reste enregistrée sur cet appareil.'); })
       .then(function () { $('compteOk').disabled = false; });
@@ -2675,12 +2689,86 @@ const figures = {"41": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
   $('modeCreer').addEventListener('click', function () { setMode('creer'); });
   $('modeConnexion').addEventListener('click', function () { setMode('connexion'); });
   setMode('creer');
+  // Déconnexion : on sauvegarde en ligne, puis on vide la progression de cet appareil
+  function deconnecter() {
+    pseudo = null;
+    try { localStorage.removeItem('matinge-pseudo'); localStorage.removeItem('matinge-maj'); } catch (e) {}
+    window.matingeQcm.set({ e: [], m: [], x: [], a: {} });
+    gagne = false; refuse = false;
+    $('comptePseudo').value = ''; etat(''); msg(''); setMode('connexion'); afficher(); verifierVictoire();
+  }
   $('compteOut').addEventListener('click', function () {
-    pseudo = null; try { localStorage.removeItem('matinge-pseudo'); } catch (e) {}
-    $('comptePseudo').value = ''; etat(''); afficher();
+    var envoi = envoyer();
+    envoi.then(function () {
+      // la sauvegarde en ligne a réussi (envoyer() avale ses erreurs : on le vérifie à l'état affiché)
+      if ($('compteEtat').textContent.indexOf('✓') === 0) deconnecter();
+      else if (confirm('La sauvegarde en ligne a échoué : si tu changes de pseudo maintenant, ta progression sur cet appareil sera perdue.\n\nChanger de pseudo quand même ?')) deconnecter();
+    });
   });
 
+  // ---- Tableau des vainqueurs ----
+  var VURL = 'https://fnoimschfqqkjbgaajbm.supabase.co/rest/v1/vainqueurs';
+  function chargerVainqueurs() {
+    fetch(VURL + '?select=nom_affiche,created_at&order=created_at.asc&limit=200', { headers: H })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rows) {
+        var ol = $('vListe'); ol.innerHTML = '';
+        if (!rows.length) { ol.innerHTML = '<li class="text-slate-500 dark:text-slate-400 text-xs">Personne pour l’instant : sois le premier !</li>'; return; }
+        rows.forEach(function (r, i) {
+          var li = document.createElement('li');
+          li.className = 'flex items-center gap-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2';
+          var rang = document.createElement('span'); rang.className = 'w-8 text-center font-bold';
+          rang.textContent = ['🥇', '🥈', '🥉'][i] || String(i + 1);
+          var nom = document.createElement('span'); nom.className = 'font-semibold text-slate-900 dark:text-slate-100'; nom.textContent = r.nom_affiche;
+          var date = document.createElement('span'); date.className = 'ml-auto text-xs text-slate-500 dark:text-slate-400'; date.textContent = fmtDate(r.created_at);
+          li.appendChild(rang); li.appendChild(nom); li.appendChild(date); ol.appendChild(li);
+        });
+      })
+      .catch(function () { $('vListe').innerHTML = '<li class="text-slate-500 dark:text-slate-400 text-xs">Tableau indisponible pour le moment.</li>'; });
+  }
+
+  function verifierVictoire() {
+    var box = $('vInvite');
+    if (!box || !window.matingeQcm) return;
+    if (gagne || refuse || !window.matingeQcm.parfait()) { box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    if (!pseudo) {
+      box.innerHTML = '<p><strong>🎉 Bravo, 52/52 !</strong> Crée un pseudo (encart « Ma progression », en haut) pour apparaître au tableau des vainqueurs.</p>';
+      return;
+    }
+    if (box.getAttribute('data-pour') === pseudo) return;   // formulaire déjà affiché
+    box.setAttribute('data-pour', pseudo);
+    box.innerHTML = '<p><strong>🎉 Bravo, 52/52 !</strong> Veux-tu apparaître au tableau des vainqueurs ?</p>' +
+      '<label class="flex items-center gap-2"><input type="radio" name="vChoix" value="pseudo" checked> Sous mon pseudo : <strong id="vPseudoNom"></strong></label>' +
+      '<label class="flex items-center gap-2"><input type="radio" name="vChoix" value="nom"> Avec mon vrai prénom et nom</label>' +
+      '<input id="vVraiNom" type="text" maxlength="40" placeholder="Prénom Nom" class="hidden px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm w-64">' +
+      '<p class="text-xs text-slate-500 dark:text-slate-400">Le tableau est visible par tous les visiteurs du site. Pour être retiré, il suffit de le demander à l’administrateur du site.</p>' +
+      '<div class="flex flex-wrap gap-2"><button type="button" id="vOk" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Valider</button>' +
+      '<button type="button" id="vNon" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-600 transition">Non merci</button></div>' +
+      '<p id="vMsg" class="hidden text-xs text-rose-600 dark:text-rose-400"></p>';
+    $('vPseudoNom').textContent = pseudo;
+    box.querySelectorAll('input[name=vChoix]').forEach(function (r) {
+      r.addEventListener('change', function () { $('vVraiNom').classList.toggle('hidden', box.querySelector('input[name=vChoix]:checked').value !== 'nom'); });
+    });
+    $('vNon').addEventListener('click', function () { refuse = true; box.removeAttribute('data-pour'); box.classList.add('hidden'); });
+    $('vOk').addEventListener('click', function () {
+      var vmsg = $('vMsg'); vmsg.classList.add('hidden');
+      var nom = box.querySelector('input[name=vChoix]:checked').value === 'nom' ? $('vVraiNom').value : pseudo;
+      nom = nom.replace(/\s+/g, ' ').trim();
+      if (nom.length < 2 || nom.length > 40) { vmsg.textContent = 'Le nom doit faire entre 2 et 40 caractères.'; vmsg.classList.remove('hidden'); return; }
+      $('vOk').disabled = true;
+      fetch(VURL, { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify({ pseudo: pseudo, nom_affiche: nom }) })
+        .then(function (r) {
+          if (!r.ok && r.status !== 409) throw new Error(r.status);   // 409 : déjà inscrit avec ce pseudo
+          gagne = true; box.classList.add('hidden'); box.removeAttribute('data-pour');
+          envoyer(); chargerVainqueurs();
+        })
+        .catch(function () { vmsg.textContent = 'Inscription impossible pour le moment, réessaie dans un instant.'; vmsg.classList.remove('hidden'); $('vOk').disabled = false; });
+    });
+  }
+
   afficher();
+  chargerVainqueurs();
   window.addEventListener('pagehide', function () { if (timer) envoyer(); });
   if (pseudo) connecter(pseudo, true);   // reconnexion automatique sur cet appareil
 })();
