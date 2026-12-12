@@ -1547,6 +1547,7 @@
             <button type="button" data-filter="examen" class="qcm-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">⏱ Examen blanc</button>
           </div>
 
+          <p class="text-xs font-semibold text-violet-700 dark:text-violet-300">🎁 Défi : réussis les 52 questions sans erreur (avec un pseudo) pour entrer au <button type="button" data-goto="vainqueurs" class="underline">tableau des vainqueurs</button> et débloquer l’espace secret RSA.</p>
           <!-- Conteneur des questions -->
           <div id="vInvite" class="hidden rounded-xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-slate-900 p-4 text-sm space-y-3"></div>
           <p class="text-xs text-slate-500 dark:text-slate-400">🏆 Réponds juste aux 52 questions pour entrer au <button type="button" data-goto="vainqueurs" class="underline font-semibold text-indigo-600 dark:text-indigo-400">tableau des vainqueurs</button>.</p>
@@ -1568,6 +1569,7 @@
           <div class="text-5xl" aria-hidden="true">🏆</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Tableau des vainqueurs</h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">Ceux qui ont répondu juste aux 52 questions de l’entraînement du QCM, classés par ordre d’arrivée.</p>
+          <p class="text-sm font-semibold text-violet-700 dark:text-violet-300 max-w-xl mx-auto">🎁 Récompense : en entrant au tableau, tu débloques l’espace secret RSA (QCM exclusif tiré des annales), sans mot de passe.</p>
         </div>
         <ol id="vListe" class="v-liste"></ol>
         <p class="text-xs text-center text-slate-500 dark:text-slate-400">Pour y figurer : connecte-toi avec un pseudo dans l’onglet QCM, puis réponds juste aux 52 questions, sans aucune erreur.
@@ -2854,7 +2856,7 @@ createQcm({
     }
     if (box.getAttribute('data-pour') === pseudo) return;   // formulaire déjà affiché
     box.setAttribute('data-pour', pseudo);
-    box.innerHTML = '<p><strong>🎉 Bravo, 52/52 !</strong> Veux-tu apparaître au tableau des vainqueurs ?</p>' +
+    box.innerHTML = '<p><strong>🎉 Bravo, 52/52 !</strong> Veux-tu apparaître au tableau des vainqueurs ? <span class="text-violet-700 dark:text-violet-300">🎁 Tu débloqueras aussi l’espace secret RSA.</span></p>' +
       '<label class="flex items-center gap-2"><input type="radio" name="vChoix" value="pseudo" checked> Sous mon pseudo : <strong id="vPseudoNom"></strong></label>' +
       '<label class="flex items-center gap-2"><input type="radio" name="vChoix" value="nom"> Avec mon vrai prénom et nom</label>' +
       '<input id="vVraiNom" type="text" maxlength="40" placeholder="Prénom Nom" class="hidden px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm w-64">' +
